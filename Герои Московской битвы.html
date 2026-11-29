@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Герои Московской битвы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15120f;--coal:#211c17;--frost:#e4eaee;--red:#b3201a;--brass:#c9a24b;--moss:#7b7a4a;--mute:#a09a8f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--ink);color:var(--frost);font:18px/1.7 'PT Serif',Georgia,serif}
+h1,h2,h3,.od{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;line-height:1.05;margin:0}
+a{color:var(--brass)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+#ld{position:fixed;inset:0;z-index:99;background:#0c0a08;display:grid;place-items:center;text-align:center;transition:opacity 1s,visibility 1s}
+#ld.off{opacity:0;visibility:hidden}
+#ld .t{font-family:Oswald,sans-serif;letter-spacing:.2em;color:var(--brass);font-size:1rem;min-height:1.6em}
+#ld .d{font-family:Oswald,sans-serif;font-size:clamp(2.6rem,10vw,6rem);font-weight:700;margin:.3em 0}
+#ld .b{width:min(320px,70vw);height:3px;background:#332d26;margin:0 auto}#ld .b i{display:block;height:100%;width:0;background:var(--red)}
+#ld .k{color:var(--mute);font-size:.8rem;margin-top:1em}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:1.4rem;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 5vw 12px;background:linear-gradient(#15120fee,#15120f00);overflow-x:auto;white-space:nowrap}
+nav a{font-family:Oswald,sans-serif;text-decoration:none;color:var(--frost);font-size:.95rem}nav a:hover{color:var(--brass)}
+nav b{font-family:Oswald,sans-serif;color:var(--red);margin-right:auto;font-size:1.1rem}
+#snd{background:none;border:1px solid #5a5247;padding:2px 10px;border-radius:2px;font-family:Oswald,sans-serif;font-size:.85rem}
+#snd[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 9vh;overflow:hidden;background:radial-gradient(120% 80% at 50% 100%,#3a2a20,#15120f 70%)}
+#sn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sl{position:absolute;bottom:-10px;width:170px;height:125vh;clip-path:polygon(50% 100%,0 0,100% 0);background:linear-gradient(#e4eaee00,#e4eaee2e 60%,#e4eaee55);transform-origin:50% 100%;animation:sw 9s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-32deg)}to{transform:rotate(30deg)}}
+.hz{position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,#0c0a08 85%);z-index:1}
+#hero .in{position:relative;z-index:2;max-width:1100px}
+#hero small{display:block;font-family:Oswald,sans-serif;color:var(--brass);font-size:1.05rem;letter-spacing:.06em;margin-bottom:1rem}
+#hero h1{font-size:clamp(3.4rem,13vw,10.5rem);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 0 40px #b3201a66;animation:fk 6s infinite}
+#hero h1 span{display:block;color:var(--red)}
+@keyframes fk{0%,92%,96%,100%{opacity:1}93%{opacity:.78}95%{opacity:.92}}
+#hero p{max-width:34em;color:#c9cfd3;margin:1.4rem 0 2rem}
+.btn{display:inline-block;background:var(--red);border:0;padding:.7em 1.6em;font-family:Oswald,sans-serif;font-size:1.05rem;text-decoration:none;color:#fff;border-radius:2px}
+.btn:hover{background:#d02a22}.btn.g{background:none;border:1px solid var(--brass);color:var(--brass)}
+section{padding:110px 6vw 90px;position:relative}
+.wr{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(2.2rem,6vw,4.2rem);padding-left:.5em;border-left:8px solid var(--red);margin-bottom:.5em}
+.lead{max-width:38em;color:#c4c8c9;margin:0 0 3rem}
+#tl{background:var(--coal)}
+.ln{position:relative;margin-left:8px;padding-left:34px;border-left:2px solid #4a4238}
+.ln .fill{position:absolute;left:-2px;top:0;width:2px;background:var(--red);height:0;box-shadow:0 0 12px var(--red)}
+.ev{position:relative;padding-bottom:2.6rem;opacity:0;transform:translateX(-18px);transition:.7s}
+.ev.in{opacity:1;transform:none}
+.ev::before{content:"";position:absolute;left:-43px;top:.45rem;width:16px;height:16px;background:var(--ink);border:3px solid var(--brass);transform:rotate(45deg)}
+.ev.in::before{background:var(--red)}
+.ev time{font-family:Oswald,sans-serif;color:var(--brass);font-size:1.15rem}
+.ev h3{font-size:1.7rem;margin:.1em 0 .3em}.ev p{margin:0;max-width:40em;color:#c4c8c9}
+.ev.v h3{color:#fff}
+#mp{background:#100d0b}
+.mw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem;align-items:start}
+@media(max-width:820px){.mw{grid-template-columns:1fr}}
+svg.map{width:100%;height:auto;background:#1a1612;border:1px solid #4a4238}
+.tg{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap}
+.tg button{background:none;border:1px solid #5a5247;padding:.4em 1em;font-family:Oswald,sans-serif;border-radius:2px}
+.tg button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.fl{fill:none;stroke-width:5;stroke-dasharray:12 9;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-21}}
+.city{cursor:pointer}.city circle{fill:var(--brass);stroke:var(--ink);stroke-width:3;transition:r .2s}.city:hover circle,.city.on circle{r:11;fill:#fff}
+.city text{font-family:Oswald,sans-serif;font-size:15px;fill:var(--frost);pointer-events:none}
+.pulse{animation:pl 2s ease-out infinite;transform-origin:350px 235px}@keyframes pl{from{transform:scale(.4);opacity:.9}to{transform:scale(2.4);opacity:0}}
+#ci{border-left:4px solid var(--brass);padding:.4rem 0 .4rem 1.2rem;min-height:12em}#ci h3{font-size:2rem;margin-bottom:.4rem}
+#hr{background:linear-gradient(var(--ink),#1b1712)}
+.hg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:2rem}
+.hc{background:var(--coal);border:1px solid #3d362e;padding:1.2rem;text-align:left;position:relative;overflow:hidden;transition:.25s}
+.hc:hover,.hc[aria-expanded=true]{border-color:var(--red);transform:translateY(-4px)}
+.hc .st{width:34px;height:34px;background:var(--red);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);margin-bottom:.8rem}
+.hc.nw .st{background:var(--moss)}
+.hc h3{font-size:1.5rem}.hc span{color:var(--mute);font-size:.9rem}
+#hp{background:var(--coal);border-left:8px solid var(--brass);padding:1.6rem 2rem;min-height:9em}
+#hp h3{font-size:2.2rem;margin-bottom:.5rem}#hp p{margin:.4rem 0;max-width:42em}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cd{background:var(--coal);padding:1.5rem;border-top:3px solid var(--moss)}
+.cd h3{font-size:1.45rem;margin-bottom:.5rem}.cd p{margin:0;color:#c4c8c9;font-size:.98rem;line-height:1.6}
+#bk{background:#100d0b}#cu{background:var(--coal)}
+.fm{display:grid;gap:12px;background:#f0e9d8;color:#2a241c;padding:1.6rem;transform:rotate(-.6deg);box-shadow:0 18px 40px #0009}
+.fm h3{color:var(--red);font-size:1.6rem}
+.fm input,.fm textarea{width:100%;font:inherit;padding:.5em;border:1px solid #b9ae95;background:#fbf7ec;color:#2a241c}
+.fm label{font-size:.9rem;font-weight:700}
+.aw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2.5rem;align-items:start}
+@media(max-width:820px){.aw{grid-template-columns:1fr}}
+#ar{display:grid;gap:16px}
+.dl{display:flex;gap:1rem;background:#f0e9d8;color:#2a241c;padding:1rem;border-left:8px solid var(--red);animation:dr .6s}
+@keyframes dr{from{transform:translateY(-20px) rotate(2deg);opacity:0}}
+.dl img{width:110px;height:140px;object-fit:cover;filter:sepia(.7) contrast(1.05)}
+.dl h3{color:var(--red);font-size:1.4rem}.dl p{margin:.2rem 0;font-size:.95rem;line-height:1.5}
+.em{color:var(--mute);border:1px dashed #5a5247;padding:1.2rem}
+.cn{display:flex;align-items:center;gap:1.4rem;margin:0 0 2rem;flex-wrap:wrap}
+.fr{width:30px;height:62px;position:relative}
+.fr i{position:absolute;bottom:0;left:50%;width:6px;height:28px;margin-left:-3px;background:#e9dcc0}
+.fr b{position:absolute;bottom:26px;left:50%;width:16px;height:28px;margin-left:-8px;background:radial-gradient(#fff,#ffb833 45%,#d9501e);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fc .25s infinite alternate;filter:blur(.4px)}
+@keyframes fc{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.1) rotate(3deg)}}
+#cc{font-family:Oswald,sans-serif;font-size:1.3rem;color:var(--brass)}
+footer{padding:60px 6vw 40px;background:#0c0a08;color:var(--mute);font-size:.9rem;text-align:center}
+footer b{color:var(--frost);font-family:Oswald,sans-serif;font-size:1.3rem;display:block;margin-bottom:.4rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ev{opacity:1;transform:none}}
+</style></head><body>
+
+<div id="ld" role="status"><div><div class="t" id="lt"></div><div class="d" id="ldd">30.09.1941</div><div class="b"><i id="lb"></i></div><div class="k">Загрузка архива, подождите</div></div></div>
+
+<nav><b>★ Битва за Москву</b><a href="#tl">Хроника</a><a href="#mp">Карта</a><a href="#hr">Герои</a><a href="#bk">Тыл</a><a href="#cu">Культура</a><a href="#ar">Семейный архив</a><button id="snd" aria-pressed="false" title="Метроном московского радио">Звук: выкл</button></nav>
+
+<header id="hero">
+<canvas id="sn"></canvas><div class="sl" style="left:12%"></div><div class="sl" style="left:62%;animation-delay:-4s;animation-duration:11s"></div><div class="hz"></div>
+<div class="in"><small>85 лет контрнаступления под Москвой · 1941–1942</small>
+<h1>Позади<span>Москва</span></h1>
+<p>Осенью 1941 года враг стоял в нескольких десятках километров от Кремля. Этот портал — о людях, которые остановили его: командирах, ополченцах, москвичах и детях.</p>
+<a class="btn" href="#tl">Войти в архив</a> <a class="btn g" href="#ar">Добавить героя своей семьи</a></div>
+</header>
+
+<section id="tl"><div class="wr"><h2>Хроника обороны</h2>
+<p class="lead">Двести с лишним дней — от операции «Тайфун» до освобождения подмосковных городов. Прокручивайте страницу: красная линия ведёт по календарю битвы.</p>
+<div class="ln" id="lnn"><div class="fill" id="fill"></div></div></div></section>
+
+<section id="mp"><div class="wr"><h2>Карта рубежей</h2>
+<p class="lead">Схема подступов к столице (не в масштабе). Переключайте фазы битвы и нажимайте на города.</p>
+<div class="tg"><button id="p1" aria-pressed="true">Октябрь – ноябрь: удар врага</button><button id="p2" aria-pressed="false">Декабрь: контрнаступление</button></div>
+<div class="mw">
+<svg class="map" viewBox="0 0 700 500" role="img" aria-label="Схема подступов к Москве">
+<defs><pattern id="gd" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#2b251f" stroke-width="1"/></pattern></defs>
+<rect width="700" height="500" fill="url(#gd)"/>
+<circle cx="350" cy="235" r="190" fill="none" stroke="#7b7a4a" stroke-width="2" stroke-dasharray="3 7"/>
+<circle cx="350" cy="235" r="95" fill="none" stroke="#c9a24b" stroke-width="2" stroke-dasharray="3 7"/>
+<text x="470" y="64" fill="#7b7a4a" font-size="13" font-family="Oswald">Можайская линия обороны</text>
+<text x="395" y="150" fill="#c9a24b" font-size="13" font-family="Oswald">Ближние рубежи</text>
+<g id="g1"><path class="fl" stroke="#d02a22" d="M10 240L150 240L335 236"/><path class="fl" stroke="#d02a22" d="M90 20L215 150L335 230"/><path class="fl" stroke="#d02a22" d="M330 5L290 85L340 225"/><path class="fl" stroke="#d02a22" d="M400 495L370 445L352 255"/></g>
+<g id="g2" style="display:none"><path class="fl" stroke="#c9a24b" d="M340 232L215 150L90 40"/><path class="fl" stroke="#c9a24b" d="M342 226L290 85L270 10"/><path class="fl" stroke="#c9a24b" d="M335 238L150 240L10 240"/><path class="fl" stroke="#c9a24b" d="M340 245L245 310L120 400"/></g>
+<circle class="pulse" cx="350" cy="235" r="30" fill="none" stroke="#b3201a" stroke-width="3"/>
+<g id="cts"></g></svg>
+<div id="ci" aria-live="polite"><h3>Выберите город</h3><p>Нажмите на отметку на карте — расскажем, что происходило здесь осенью и зимой 1941 года.</p></div></div></div></section>
+
+<section id="hr"><div class="wr"><h2>Герои и командиры</h2>
+<p class="lead">Одни остались в истории как полководцы, другие — как восемнадцатилетняя девушка и лётчик, решившийся на ночной таран. Выберите карточку.</p>
+<div class="hg" id="hg"></div><div id="hp" aria-live="polite"><h3>Имена, которые знает страна</h3><p>Нажмите на любую карточку, чтобы открыть досье.</p></div></div></section>
+
+<section id="bk"><div class="wr"><h2>Москва в осаде: жизнь тыла</h2>
+<p class="lead">Битва шла не только на передовой. Заводы, метро, госпитали и школьники — всё работало на фронт.</p>
+<div class="gr" id="gt"></div></div></section>
+
+<section id="cu"><div class="wr"><h2>Голос эпохи</h2>
+<p class="lead">Песни, стихи, кинохроника: так страна говорила о том, что пережила.</p>
+<div class="gr" id="gc"></div></div></section>
+
+<section id="ar"><div class="wr"><h2>Семейный архив</h2>
+<p class="lead">У каждой семьи есть своя страница народного подвига. Заполните дело на родственника — участника Битвы за Москву, московского ополченца, труженика тыла. Данные остаются только на вашем устройстве.</p>
+<div class="cn"><button class="btn g" id="cb">Зажечь свечу памяти</button><div class="fr" aria-hidden="true"><i></i><b></b></div><div id="cc">Свечей зажжено: 0</div></div>
+<div class="aw"><div class="fm"><h3>Новое дело</h3>
+<div><label for="fn">Фамилия, имя, отчество</label><input id="fn" placeholder="Например, Иванов Пётр Сергеевич"></div>
+<div><label for="fy">Годы жизни и воинское звание</label><input id="fy" placeholder="1915–1988, рядовой"></div>
+<div><label for="fp">Часть, ополчение или место работы</label><input id="fp" placeholder="Дивизия, завод, госпиталь"></div>
+<div><label for="fs">Что известно о его подвиге</label><textarea id="fs" rows="4" placeholder="Воспоминания семьи, документы, письма"></textarea></div>
+<div><label for="ff">Фотография из семейного альбома</label><input id="ff" type="file" accept="image/*"></div>
+<button class="btn" id="fb">Добавить в архив</button></div>
+<div id="ar2"><div class="em" id="em">Архив пока пуст. Заполните форму слева, и дело появится здесь.</div></div></div></div></section>
+
+<footer><b>Страницы народного подвига. Битва за Москву</b>Конкурсная работа Колледжа информатики и программирования Финансового университета при Правительстве РФ.<br>Авторы: ____________ (ФИО, группа), научный руководитель: ____________<br><br>Источники для проверки фактов: архивные документы, музеи, ОБД «Мемориал» и «Подвиг народа».</footer>
+
+<script>
+const E=[
+["30 сентября – 2 октября 1941","Операция «Тайфун»","Немецкая группа армий «Центр» начинает наступление на Москву. Цель врага — взять столицу до зимы."],
+["Октябрь 1941","Вяземско-Брянский котёл","Окружены части Западного, Резервного и Брянского фронтов. Они сковали врага и дали время подготовить оборону Москвы.",1],
+["10 октября","Жуков принимает Западный фронт","Георгий Жуков назначен командующим фронтом, на который приходится главный удар."],
+["16–19 октября","Самые тяжёлые дни","Враг подходит к городу. 19 октября в Москве вводят осадное положение. Столица остаётся на своих постах."],
+["Октябрь – ноябрь","Народное ополчение","Москвичи записываются в дивизии ополчения, сотни тысяч горожан, в основном женщин и подростков, строят рубежи, роют рвы, ставят противотанковые «ежи»."],
+["6–7 ноября","Маяковская и Красная площадь","6 ноября торжественное заседание проходит на станции метро «Маяковская». 7 ноября на Красной площади — парад, войска идут прямо на фронт.",1],
+["15–16 ноября","Бой у Дубосеково","Второй этап немецкого наступления. На Волоколамском шоссе стоит 316-я стрелковая дивизия генерала Панфилова."],
+["29 ноября","Подвиг Зои Космодемьянской","В деревне Петрищево казнена восемнадцатилетняя разведчица-диверсантка. Позднее она стала Героем Советского Союза."],
+["5–6 декабря","Контрнаступление","Начинают наступление войска Калининского (5 декабря) и Западного (6 декабря) фронтов.",1],
+["11–20 декабря","Освобождены Истра, Клин, Волоколамск","11 декабря — Истра, 15 декабря — Клин, 20 декабря — Волоколамск. Враг отброшен от Москвы."],
+["20 апреля 1942","Завершение битвы","Враг отброшен на 100–250 километров от столицы. Первое крупное поражение немецкой армии во Второй мировой войне."],
+["8 мая 1965","Город-герой Москва","За мужество защитников Москве присвоено звание города-героя."]];
+const C=[["Москва",350,235,"Столица. Осенью 1941 года город готовился к уличным боям: баррикады, «ежи» на улицах, зенитки на крышах. Тысячи москвичей ушли в ополчение."],
+["Волоколамск",215,150,"Волоколамское направление: здесь стояли 316-я дивизия Панфилова и 16-я армия Рокоссовского. Освобождён 20 декабря 1941 года."],
+["Клин",290,85,"Северо-западное направление. Захвачен врагом в конце ноября, освобождён 15 декабря 1941 года."],
+["Дмитров",375,100,"Северные подступы. Бои шли у канала Москва — Волга, который враг пытался форсировать."],
+["Истра",245,190,"Вблизи Истринского водохранилища шли упорные бои. Освобождена 11 декабря 1941 года."],
+["Можайск",150,240,"Центр Можайской линии обороны. Оставлен 18 октября, освобождён 20 января 1942 года."],
+["Наро-Фоминск",245,310,"Бои за город шли с октября. Освобождён 26 декабря 1941 года."],
+["Серпухов",345,375,"Южные подступы к столице, оборона на реке Оке."],
+["Тула",372,445,"Враг так и не смог взять Тулу. Оборона города сорвала охват Москвы с юга. Тула — город-герой."]];
+const H=[["Георгий Жуков","Командующий Западным фронтом","Генерал армии. С 10 октября 1941 года руководил обороной на главном направлении и подготовил контрнаступление декабря.",0],
+["Константин Рокоссовский","Командующий 16-й армией","Армия Рокоссовского держала оборону на Волоколамском направлении и участвовала в освобождении Клина и Истры.",0],
+["Иван Панфилов","Командир 316-й стрелковой дивизии","Генерал-майор. Дивизия приняла бой на Волоколамском шоссе в ноябре 1941 года. Панфилов погиб 18 ноября, а дивизия получила имя 8-й гвардейской. Звание Героя Советского Союза присвоено посмертно.",1],
+["Лев Доватор","Командир 2-го гвардейского кавалерийского корпуса","Генерал-майор. Конники Доватора совершали рейды по тылам противника. Погиб 20 декабря 1941 года.",1],
+["Зоя Космодемьянская","Разведчица-диверсантка, 18 лет","Школьница из Москвы, добровольно ушла на фронт. Казнена 29 ноября 1941 года в Петрищеве. Первая женщина — Герой Советского Союза в годы войны (посмертно).",1],
+["Виктор Талалихин","Лётчик-истребитель","7 августа 1941 года совершил первый в истории ночной таран бомбардировщика над Подмосковьем. Погиб 27 октября 1941 года в воздушном бою.",1],
+["Михаил Катуков","Командир танковой бригады","Под Мценском в октябре 1941 года бригада Катукова остановила танки Гудериана, а позже стала 1-й гвардейской.",0],
+["Народные ополченцы","Москвичи 1941 года","Рабочие, студенты, учёные, работники заводов вступили в дивизии народного ополчения и ушли на рубежи вместе с армией.",0]];
+const T=[["Метро как убежище","Станции работали как бомбоубежища. На «Маяковской» 6 ноября прошло торжественное заседание."],
+["Парад 7 ноября","Войска прошли по Красной площади и сразу отправились на передовую, слыша канонаду."],
+["Рвы и «ежи»","Сотни тысяч москвичей, чаще женщины и подростки, рыли противотанковые рвы и строили укрепления."],
+["Город под маскировкой","Купола и стены Кремля маскировали, а улицы затемняли, чтобы сбить с толку вражескую авиацию."],
+["Заводы и эвакуация","Часть предприятий эвакуировали вглубь страны, а оставшиеся перешли на выпуск вооружения и боеприпасов."],
+["Дети Москвы","Подростки дежурили на крышах, тушили «зажигалки», помогали в госпиталях, работали на заводах, вступали в партизанские отряды."]];
+const Cu=[["«Священная война»","Песня на стихи Лебедева-Кумача и музыку Александрова прозвучала в июне 1941 года и стала гимном обороны."],
+["«Разгром немецких войск под Москвой»","Документальный фильм 1942 года, снятый фронтовыми операторами. В 1943 году получил американскую премию «Оскар»."],
+["«Жди меня»","Стихотворение Константина Симонова 1941 года, которое фронтовики переписывали и хранили в письмах."]];
+const $=s=>document.querySelector(s),mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;e.innerHTML=h||'';return e};
+const ln=$('#lnn');E.forEach(e=>ln.append(mk('div','ev'+(e[3]?' v':''),`<time>${e[0]}</time><h3>${e[1]}</h3><p>${e[2]}</p>`)));
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.3});
+document.querySelectorAll('.ev').forEach(e=>io.observe(e));
+function sc(){const r=ln.getBoundingClientRect(),p=Math.min(r.height,Math.max(0,innerHeight*.6-r.top));$('#fill').style.height=p+'px'}
+addEventListener('scroll',sc,{passive:true});sc();
+const cts=document.getElementById('cts');
+C.forEach((c,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','city');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.innerHTML=`<circle cx="${c[1]}" cy="${c[2]}" r="8"/><text x="${c[1]+14}" y="${c[2]+5}">${c[0]}</text>`;
+const go=()=>{document.querySelectorAll('.city').forEach(x=>x.classList.remove('on'));g.classList.add('on');$('#ci').innerHTML=`<h3>${c[0]}</h3><p>${c[3]}</p>`};
+g.onclick=go;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}};cts.append(g)});
+function ph(n){$('#p1').setAttribute('aria-pressed',n==1);$('#p2').setAttribute('aria-pressed',n==2);$('#g1').style.display=n==1?'':'none';$('#g2').style.display=n==2?'':'none'}
+$('#p1').onclick=()=>ph(1);$('#p2').onclick=()=>ph(2);
+const hg=$('#hg');H.forEach(h=>{const b=mk('button','hc'+(h[3]?'':' nw'),`<div class="st"></div><h3>${h[0]}</h3><span>${h[1]}</span>`);b.setAttribute('aria-expanded','false');
+b.onclick=()=>{document.querySelectorAll('.hc').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded','true');$('#hp').innerHTML=`<h3>${h[0]}</h3><p><b>${h[1]}</b></p><p>${h[2]}</p>`;$('#hp').scrollIntoView({behavior:'smooth',block:'nearest'})};hg.append(b)});
+T.forEach(t=>$('#gt').append(mk('div','cd',`<h3>${t[0]}</h3><p>${t[1]}</p>`)));
+Cu.forEach(t=>$('#gc').append(mk('div','cd',`<h3>${t[0]}</h3><p>${t[1]}</p>`)));
+let n=0;$('#cb').onclick=()=>{n++;$('#cc').textContent='Свечей зажжено: '+n};
+let img='';$('#ff').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>img=r.result;r.readAsDataURL(f)};
+let dn=0;$('#fb').onclick=()=>{const nm=$('#fn').value.trim();if(!nm){$('#fn').focus();$('#fn').placeholder='Впишите имя героя, чтобы создать дело';return}
+const d=mk('div','dl',`${img?`<img alt="Фото">`:''}<div><h3></h3><p class="y"></p><p class="p"></p><p class="s"></p></div>`);
+const q=(s,t)=>d.querySelector(s).textContent=t;q('h3',nm);q('.y',$('#fy').value);q('.p',$('#fp').value);q('.s',$('#fs').value);if(img)d.querySelector('img').src=img;
+$('#em').style.display='none';$('#ar2').prepend(d);dn++;img='';['fn','fy','fp','fs','ff'].forEach(i=>$('#'+i).value='')};
+const cv=$('#sn'),cx=cv.getContext('2d');let F=[];
+function rs(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;F=Array.from({length:Math.round(cv.width/9)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+.6,s:Math.random()*1+.5,d:Math.random()*6}))}
+rs();addEventListener('resize',rs);let tk=0;
+(function sn(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='#e4eaeecc';tk+=.01;F.forEach(f=>{f.y+=f.s;f.x+=Math.sin(tk+f.d)*.6+.5;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}if(f.x>cv.width)f.x=0;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()});requestAnimationFrame(sn)})();
+let ac,iv;$('#snd').onclick=function(){const on=this.getAttribute('aria-pressed')!='true';this.setAttribute('aria-pressed',on);this.textContent=on?'Звук: вкл':'Звук: выкл';
+if(on){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();iv=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.08);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.09)},1000)}catch(e){}}else clearInterval(iv)};
+const msg='ГОВОРИТ МОСКВА...';let mi=0;const ty=setInterval(()=>{$('#lt').textContent=msg.slice(0,++mi);if(mi>=msg.length)clearInterval(ty)},110);
+let pr=0;const t0=Date.parse('1941-09-30'),t1=Date.parse('1941-12-05');
+const li=setInterval(()=>{pr+=Math.random()*5+2;if(pr>=100){pr=100;clearInterval(li);setTimeout(()=>$('#ld').classList.add('off'),500)}
+$('#lb').style.width=pr+'%';const d=new Date(t0+(t1-t0)*pr/100);$('#ldd').textContent=String(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.1941'},110);
+</script></body></html>

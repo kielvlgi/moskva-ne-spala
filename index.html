@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Им было столько же — юные защитники Москвы</title>
+  <meta name="description" content="Цифровой музей о детях и подростках в Битве за Москву, 1941–1942. Шаблон конкурсной работы.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238e2f2b'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='14' font-family='Georgia'%3E41%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#vozrast">К содержанию</a>
+
+  <div class="curator">
+    <p><strong>Шаблон для авторов.</strong> Перед сдачей впишите блок «Авторы» и удалите эту жёлтую полосу. Факты даны по опубликованным очеркам, спорные цифры стоят с оговоркой. Подробности гибели сознательно не расписаны.</p>
+    <button class="curator-hide" type="button">Скрыть</button>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#vozrast">
+      <span class="mark" aria-hidden="true">41</span>
+      <span class="brand-text">
+        <strong>Им было столько же</strong>
+        <small>Цифровой музей</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы музея">
+      <a href="#vozrast" class="is-current">Возраст</a>
+      <a href="#zaly">Залы</a>
+      <a href="#hronika">Хроника</a>
+      <a href="#karta">Карта</a>
+      <a href="#kartoteka">Картотека</a>
+      <a href="#imena">Имена</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="vozrast" data-view="home">
+      <div class="hero-inner">
+        <div>
+          <p class="kicker">Битва за Москву · 1941–1942 · дети и подростки</p>
+          <h1>Им было столько же</h1>
+          <p class="lede">Школьники тушили зажигалки на крышах, рыли рубежи, прятали раненых и ходили в разведку. Выберите возраст. Ниже — что в ту зиму делал человек этих лет.</p>
+          <div class="age-switch" role="tablist" aria-label="Возраст">
+            <button type="button" role="tab" data-group="age" data-id="12" aria-selected="false">12</button>
+            <button type="button" role="tab" data-group="age" data-id="14" aria-selected="false">14</button>
+            <button type="button" role="tab" class="is-active" data-group="age" data-id="16" aria-selected="true">16</button>
+            <button type="button" role="tab" data-group="age" data-id="18" aria-selected="false">18</button>
+          </div>
+        </div>
+
+        <div>
+          <article class="age-panel" data-panel="age" data-id="12" hidden>
+            <div class="age-num" aria-hidden="true">12</div>
+            <p>В одиннадцать Петя Кузнецов под Новопетровским показал танкистам проход через мины. В тринадцать Миша Балакирев в Клину уже был для оккупантов опасен. В армию таких не брали. В сёлах они всё равно стали участниками битвы. <a href="#dvor">Зал «Двор»</a></p>
+          </article>
+          <article class="age-panel" data-panel="age" data-id="14" hidden>
+            <div class="age-num" aria-hidden="true">14</div>
+            <p>Лёне Засыпкину было четырнадцать. Столько же — Кате Дудукиной и Нюре Чесалиной. Одни портили машины и связь в Межутине. Другие носили воду пленным в Петровском и вывели людей к лесу. <a href="#dvor">Зал «Двор»</a> · <a href="#les">Зал «Лес»</a></p>
+          </article>
+          <article class="age-panel" data-panel="age" data-id="16">
+            <div class="age-num" aria-hidden="true">16</div>
+            <p>Весной 1941-го Толя Шумов и Саша Чекалин окончили восьмой класс. Осенью оба ходили в разведку: один под Осташёвом, другой на тульском направлении. В эти же годы старшеклассники рыли противотанковые рвы. <a href="#rubezh">Зал «Рубеж»</a> · <a href="#les">Зал «Лес»</a></p>
+          </article>
+          <article class="age-panel" data-panel="age" data-id="18" hidden>
+            <div class="age-num" aria-hidden="true">18</div>
+            <p>Зоя Космодемьянская училась в 10-м классе 201-й школы и погибла в Петрищеве в восемнадцать. Тимофей Лаврищев в том же возрасте служил в дивизии ополчения и удержал переправу через Истру. <a href="#les">Зал «Лес»</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="zaly" data-view="zaly" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Четыре зала</p>
+          <h2>Где стоял подросток</h2>
+          <p class="intro">Музей собран не по сводкам фронтов, а по месту. Крыша, рубеж, двор, лес. Рядом — хроника, схема городов, картотека и именной список.</p>
+        </div>
+
+        <article class="hall" id="krysha">
+          <p class="hall-kicker">Зал 01</p>
+          <h3>Крыша</h3>
+          <p class="intro">Первый большой налёт на Москву прошёл в ночь на 22 июля 1941 года. Деревянных перекрытий в городе было много, и зажигательная бомба решала судьбу дома. Школьники дежурили на чердаках и во дворах. По очерку М. И. Краймана, чердаки готовили около 40 тысяч школьников: засыпали песком и белили известью. Щипцы, лопату и бочку с водой называют уже рассказы о самих постах.<a class="ref" href="#src-kraiman">1</a></p>
+          <figure class="hall-photo">
+            <img src="images/krysha.jpg" alt="Девушки с биноклем на крыше, на фоне Исаакиевского собора">
+            <figcaption>Дежурство на крыше. Позади Исаакиевский собор: это Ленинград.</figcaption>
+          </figure>
+          <ul class="tools">
+            <li><strong>Песок</strong><span>Им гасили зажигалку и заранее засыпали чердаки.</span></li>
+            <li><strong>Известь</strong><span>Побелка мешала огню взяться за дерево.</span></li>
+            <li><strong>Щипцы и лопата</strong><span>Ими снимали бомбу с дерева и засыпали огонь.</span></li>
+            <li><strong>Бочка с водой</strong><span>Стояла на посту рядом с ящиком песка.</span></li>
+          </ul>
+          <div class="people">
+            <article class="person">
+              <div class="monogram" aria-hidden="true">ЛА</div>
+              <div>
+                <p class="meta">5 класс · школа № 237</p>
+                <h3>Лева Артамонов</h3>
+                <p>По очерку Краймана, один обезвредил 29 зажигательных бомб. Цифра необычная, поэтому в карточке она остаётся с отсылкой к источнику, а не как отдельно проверенный подсчёт.<a class="ref" href="#src-kraiman">1</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <div class="monogram" aria-hidden="true">АЧ</div>
+              <div>
+                <p class="meta">Подрядный переулок</p>
+                <h3>Анатолий Чистяков</h3>
+                <p>Пионер. По тому же очерку, потушил 15 зажигалок и пожар на крышах трёх домов. Награждён орденом «Знак Почёта».<a class="ref" href="#src-kraiman">1</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <div class="monogram" aria-hidden="true">НТ</div>
+              <div>
+                <p class="meta">Школа № 210</p>
+                <h3>Нефедов и Таланов</h3>
+                <p>Женя Нефедов и Володя Таланов отмечены медалью «За боевые заслуги» за тушение зажигательных бомб. В 627-й школе Серёжа Пронин собрал свою пожарную команду.<a class="ref" href="#src-kraiman">1</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <div class="monogram" aria-hidden="true">ПВ</div>
+              <div>
+                <p class="meta">Пост на чердаке</p>
+                <h3>Смена до сигнала</h3>
+                <p>Между тревогами пост готовил инвентарь. По сигналу выходили на крышу. На Русаковской из старшеклассниц собрали санитарную дружину: по тревоге они тоже занимали место.<a class="ref" href="#src-kraiman">1</a></p>
+              </div>
+            </article>
+          </div>
+        </article>
+
+        <article class="hall" id="rubezh">
+          <p class="hall-kicker">Зал 02</p>
+          <h3>Рубеж</h3>
+          <p class="intro">Рвы и эскарпы вокруг Москвы копали не только сапёры. На сайте Москвы сказано прямо: большую часть работ сделали жители, мужчины от 15 до 55 лет и женщины от 16 до 50.<a class="ref" href="#src-mos">5</a> Подросток в этой вилке уже был. Крайман пишет примерно о 20 тысячах старшеклассников на тяжёлых земляных работах: рвы, щели, бомбоубежища.<a class="ref" href="#src-kraiman">1</a></p>
+          <figure class="hall-photo">
+            <img src="images/rubezh.jpg" alt="Москвичи строят противотанковые укрепления, 15 ноября 1941">
+            <figcaption>Москвичи на противотанковых укреплениях. 15 ноября 1941 года. Снимок Александра Устинова. <a href="https://commons.wikimedia.org/wiki/File:RIAN_archive_789_People_digging_trenches.jpg" target="_blank" rel="noopener">РИА Новости</a>, CC BY-SA 3.0.</figcaption>
+          </figure>
+          <div class="people">
+            <article class="person">
+              <div class="monogram" aria-hidden="true">15</div>
+              <div>
+                <p class="meta">Лето и осень 1941</p>
+                <h3>Возраст в постановке работ</h3>
+                <p>Пятнадцать и шестнадцать лет — уже трудовой фронт. Смена длилась до темноты. Лопата здесь была таким же орудием обороны, как потом винтовка у тех, кого возьмут в армию через год.<a class="ref" href="#src-mos">5</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <div class="monogram" aria-hidden="true">8–10</div>
+              <div>
+                <p class="meta">8–10 классы</p>
+                <h3>Школьные отряды</h3>
+                <p>Старшие классы выходили на рубежи вместе: в городе рыли щели и убежища, на подступах — рвы. Поимённо Крайман их не перечисляет, поэтому в зале остаётся само дело, а не выдуманный список.<a class="ref" href="#src-kraiman">1</a></p>
+              </div>
+            </article>
+          </div>
+        </article>
+
+        <article class="hall" id="dvor">
+          <p class="hall-kicker">Зал 03</p>
+          <h3>Двор и госпиталь</h3>
+          <p class="intro">Когда линия фронта проходила по району, помощь выглядела буднично: картошка, бинт, ведро воды, тропинка, которую не видит часовой. Эти дела не попадали в сводку, пока кто-то не записал имена.</p>
+          <figure class="hall-photo">
+            <img src="images/dvor.webp" alt="Медсёстры у входа в повреждённое здание">
+            <figcaption>У входа в госпиталь: медсёстры на ступенях, на стенах следы обстрела.</figcaption>
+          </figure>
+          <div class="people">
+            <article class="person">
+              <div class="monogram" aria-hidden="true">РА</div>
+              <div>
+                <p class="meta">Рогачёво · до 8 декабря</p>
+                <h3>Сережа Агеев, Юра и Коля Репины</h3>
+                <p>После того как село заняли, они нашли четверых раненых, спрятали их в картофельном подвале и до освобождения 8 декабря носили еду, кипяток и перевязочные средства. Бойцы остались живы.<a class="ref" href="#src-kraiman">1</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <div class="monogram" aria-hidden="true">ДЧ</div>
+              <div>
+                <p class="meta">14 лет · Петровское, Клинский район</p>
+                <h3>Катя Дудукина и Нюра Чесалина</h3>
+                <p>Пленных держали в холодном клубе. Девочки шли с вёдрами к колодцу и незаметно наливали воду в котелки, которые им спускали из окон. Потом показали овраг, которым можно уйти в лес. По очерку Краймана, командование 1-й ударной армии объявило благодарность за спасение 93 бойцов.<a class="ref" href="#src-kraiman">1</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <div class="monogram" aria-hidden="true">ПК</div>
+              <div>
+                <p class="meta">11 лет · Новопетровское · 17 декабря</p>
+                <h3>Петя Кузнецов</h3>
+                <p>Танки 1-й гвардейской бригады встали: виадук был взорван, обход заминирован. Петя видел, куда ставили мины, и провёл машину. Мать показала брод. По очерку, обоих наградили орденами Отечественной войны I степени.<a class="ref" href="#src-kraiman">1</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <div class="monogram" aria-hidden="true">КВ</div>
+              <div>
+                <p class="meta">15 лет · Яхрома · 3–8 декабря</p>
+                <h3>Коля Васильев</h3>
+                <p>В боях за Яхрому помогал бойцам: носил патроны и разведывал, где стоят танки. По очерку Краймана, подавил пулемётную точку в здании горсовета и получил медаль «За боевые заслуги».<a class="ref" href="#src-kraiman">1</a></p>
+              </div>
+            </article>
+          </div>
+        </article>
+
+        <article class="hall" id="les">
+          <p class="hall-kicker">Зал 04</p>
+          <h3>Лес</h3>
+          <p class="intro">На оккупированной земле подростки становились разведчиками, потому что знали свои деревни и не выглядели бойцами. Ниже — те, чьи имена привязаны к битве за Москву, а не к войне «вообще». Зое было 18, Саше и Толе — 16. Пионерами их здесь не называют.</p>
+          <figure class="hall-photo">
+            <img src="images/les.jpg" alt="Партизаны Боровского района в белых маскхалатах у избы, зима 1941">
+            <figcaption>Партизаны Боровского района в разведке. Ноябрь–декабрь 1941 года. Снимок В. Зунина, Главархив Москвы. <a href="https://commons.wikimedia.org/wiki/File:Partizans_from_Borovsky_District_1941.jpg" target="_blank" rel="noopener">Mos.ru</a>, CC BY 4.0.</figcaption>
+          </figure>
+          <div class="people">
+            <article class="person">
+              <img class="portrait" src="images/shumov.jpg" alt="Портрет Толи Шумова">
+              <div>
+                <p class="meta">16 лет · Осташёво · 22.12.1924</p>
+                <h3>Толя Шумов</h3>
+                <p>Весной окончил 8 классов. В военкомат его не взяли по возрасту. 1 сентября 1941 года он вступил в истребительный батальон, а 17 октября, когда заняли Осташёво, ушёл в отряд Василия Проскунина вместе с матерью, Евдокией Степановной. Рядом были Володя Колядов (у Краймана — Калядов), Юра Сухнев и Шура Воронова. 30 ноября Толю схватили в Осташёве, куда он шёл на встречу с Вороновой. Он погиб и не выдал отряд. 16 февраля 1942 года награждён орденом Ленина. Школа в Осташёве носит имена Шумова и Колядова. Материалы хранит Осташёвский краеведческий музей.<a class="ref" href="#src-kraiman">1</a><a class="ref" href="#src-shumov">2</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <img class="portrait" src="images/kolyadov.jpg" alt="Портрет Володи Колядова">
+              <div>
+                <p class="meta">15 лет · Осташёво · 25.04.1926</p>
+                <h3>Володя Колядов</h3>
+                <p>Школьный друг Шумова, разведчик того же отряда. Погиб 9 января 1942 года. Орден Красного Знамени. Школа в Осташёве носит его имя рядом с именем Толи.<a class="ref" href="#src-kolyadov">6</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <img class="portrait" src="images/zasypkin.jpg" alt="Портрет Лёни Засыпкина">
+              <div>
+                <p class="meta">14 лет · Межутино · 2 ноября 1941</p>
+                <h3>Лёня Засыпкин</h3>
+                <p>Ученик Порецкой школы. С несколькими ребятами портил машины, резал связь, прятал оружие. Когда оккупанты собрали деревню и дали срок вернуть пропажу, Лёня пришёл в штаб и сказал, что оружие у него. Односельчан не тронули. Его расстреляли.<a class="ref" href="#src-kraiman">1</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <img class="portrait" src="images/zoya.png" alt="Портрет Зои Космодемьянской">
+              <div>
+                <p class="meta">18 лет · школа № 201 · Петрищево</p>
+                <h3>Зоя Космодемьянская</h3>
+                <p>Родилась 13 сентября 1923 года. До ухода в часть № 9903 была десятиклассницей: шила вещевые мешки, работала на заводе «Борец». В ноябре 1941-го ушла в разведку на волоколамском направлении. 29 ноября погибла в Петрищеве. На допросе назвалась Таней. В феврале 1942 года ей присвоили звание Героя Советского Союза.<a class="ref" href="#src-zoya">3</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <img class="portrait" src="images/chekalin.jpg" alt="Портрет Саши Чекалина">
+              <div>
+                <p class="meta">16 лет · Лихвин · тульское направление</p>
+                <h3>Саша Чекалин</h3>
+                <p>Родился 25 марта 1925 года в Песковатском. В мае окончил 8 классов в Лихвине. Разведчик отряда «Передовой»: дороги, засады, состав колонн. Тула в ноябре–декабре держала южный фланг битвы за Москву. Погиб 6 ноября 1941 года. 4 февраля 1942 года — Герой Советского Союза. В 1944-м Лихвин переименовали в Чекалин.<a class="ref" href="#src-chekalin">4</a></p>
+              </div>
+            </article>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="hronika" data-view="hronika" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Хроника</p>
+          <h2>Осень и зима, только их дела</h2>
+        </div>
+        <ol class="timeline">
+          <li>
+            <time>22 июня 1941</time>
+            <p>Старшеклассники помогают военкоматам: повестки, плакаты, дежурство на призывных пунктах.</p>
+          </li>
+          <li>
+            <time>22 июля 1941</time>
+            <p>Большой налёт на Москву. На чердаках уже лежат песок и известь, подростки занимают посты.</p>
+          </li>
+          <li>
+            <time>Лето — осень</time>
+            <p>Земляные работы на рубежах. В наряде на строительство есть пятнадцати- и шестнадцатилетние.</p>
+          </li>
+          <li>
+            <time>Октябрь 1941</time>
+            <p>Западные районы области заняты. Школьные разведчики уходят в отряды: Осташёво, Волоколамск, Можайск, тульское направление.</p>
+          </li>
+          <li>
+            <time>2 и 6 ноября</time>
+            <p>Гибнут Лёня Засыпкин в Межутине и Саша Чекалин в Лихвине.</p>
+          </li>
+          <li>
+            <time>29 и 30 ноября</time>
+            <p>Петрищево и Осташёво: Зоя Космодемьянская и Толя Шумов.</p>
+          </li>
+          <li>
+            <time>5 декабря 1941</time>
+            <p>Начинается контрнаступление. В эти дни подростки в Яхроме, Клину, Рогачёве, Волоколамске и Новопетровском помогают наступающим.</p>
+          </li>
+          <li>
+            <time>20 апреля 1942</time>
+            <p>Битву за Москву принято завершать этой датой. У части юных защитников к весне уже есть медали. У других — только могила и школьный музей.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="karta" data-view="karta" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Зал 05 · карта</p>
+          <h2>Города, где им было по пути</h2>
+          <p class="intro">Схема условная: так проще увидеть направление, не притворяясь атласом. Точка выбирается и на схеме, и списком.</p>
+        </div>
+        <div class="map-layout">
+          <div class="map-stage">
+            <svg class="map-svg" viewBox="0 0 640 560" role="img" aria-label="Условная схема Подмосковья. Москва в центре.">
+              <rect width="640" height="560" fill="#121212"></rect>
+              <circle cx="320" cy="258" r="210" fill="none" stroke="#f4f0e6" stroke-opacity="0.2"></circle>
+              <circle cx="320" cy="258" r="112" fill="none" stroke="#f4f0e6" stroke-opacity="0.32"></circle>
+              <path d="M80 300 C180 250 250 340 320 300 C400 250 480 330 580 280" fill="none" stroke="#e10600" stroke-opacity="0.8" stroke-width="2"></path>
+              <circle cx="320" cy="258" r="16" fill="#e10600"></circle>
+              <text x="320" y="292" text-anchor="middle" fill="#f4f0e6" font-family="Oswald, sans-serif" font-size="16">МОСКВА</text>
+              <text x="320" y="36" text-anchor="middle" fill="#e10600" font-family="Caveat, cursive" font-size="22">север</text>
+            </svg>
+            <button class="dot is-active no-label" type="button" data-group="place" data-id="moskva" data-label="Москва" aria-label="Москва" style="left:50%;top:46%"></button>
+            <button class="dot" type="button" data-group="place" data-id="klin" data-label="Клин" aria-label="Клин" style="left:33%;top:16%"></button>
+            <button class="dot" type="button" data-group="place" data-id="yakhroma" data-label="Яхрома" aria-label="Яхрома" style="left:62%;top:15%"></button>
+            <button class="dot" type="button" data-group="place" data-id="rogachevo" data-label="Рогачёво" aria-label="Рогачёво" style="left:72%;top:26%"></button>
+            <button class="dot label-left" type="button" data-group="place" data-id="ostashevo" data-label="Осташёво" aria-label="Осташёво" style="left:16%;top:32%"></button>
+            <button class="dot label-left" type="button" data-group="place" data-id="volokolamsk" data-label="Волоколамск" aria-label="Волоколамск" style="left:20%;top:48%"></button>
+            <button class="dot" type="button" data-group="place" data-id="novopetrovskoe" data-label="Новопетровское" aria-label="Новопетровское" style="left:36%;top:43%"></button>
+            <button class="dot" type="button" data-group="place" data-id="petrishchevo" data-label="Петрищево" aria-label="Петрищево" style="left:32%;top:66%"></button>
+            <button class="dot label-left" type="button" data-group="place" data-id="mezhutino" data-label="Межутино" aria-label="Межутино" style="left:15%;top:72%"></button>
+            <button class="dot label-top" type="button" data-group="place" data-id="likhvin" data-label="Лихвин" aria-label="Лихвин" style="left:68%;top:86%"></button>
+          </div>
+          <div class="map-side">
+            <div class="pin-list" role="tablist" aria-label="Населённые пункты">
+              <button type="button" role="tab" class="is-active" data-group="place" data-id="moskva" aria-selected="true">Москва</button>
+              <button type="button" role="tab" data-group="place" data-id="ostashevo" aria-selected="false">Осташёво</button>
+              <button type="button" role="tab" data-group="place" data-id="petrishchevo" aria-selected="false">Петрищево</button>
+              <button type="button" role="tab" data-group="place" data-id="mezhutino" aria-selected="false">Межутино</button>
+              <button type="button" role="tab" data-group="place" data-id="yakhroma" aria-selected="false">Яхрома</button>
+              <button type="button" role="tab" data-group="place" data-id="klin" aria-selected="false">Клин</button>
+              <button type="button" role="tab" data-group="place" data-id="volokolamsk" aria-selected="false">Волоколамск</button>
+              <button type="button" role="tab" data-group="place" data-id="novopetrovskoe" aria-selected="false">Новопетровское</button>
+              <button type="button" role="tab" data-group="place" data-id="rogachevo" aria-selected="false">Рогачёво</button>
+              <button type="button" role="tab" data-group="place" data-id="likhvin" aria-selected="false">Лихвин</button>
+            </div>
+            <div class="map-story">
+              <article data-panel="place" data-id="moskva">
+                <p class="meta">Крыши внутри города</p>
+                <h3>Москва</h3>
+                <p>Здесь зал «Крыша»: чердаки, песок, школьные посты ПВО. Линия фронта к столице не дошла. Ночные налёты дошли.</p>
+              </article>
+              <article data-panel="place" data-id="ostashevo" hidden>
+                <p class="meta">Волоколамский район</p>
+                <h3>Осташёво</h3>
+                <p>Толя Шумов, Володя Колядов, Юра Сухнев, Шура Воронова. Школа в селе носит имена Шумова и Колядова.</p>
+              </article>
+              <article data-panel="place" data-id="petrishchevo" hidden>
+                <p class="meta">Рузский округ</p>
+                <h3>Петрищево</h3>
+                <p>29 ноября 1941 года здесь погибла Зоя Космодемьянская, разведчица части № 9903, ученица московской школы № 201.</p>
+              </article>
+              <article data-panel="place" data-id="mezhutino" hidden>
+                <p class="meta">Можайский район</p>
+                <h3>Межутино</h3>
+                <p>2 ноября 1941 года расстрелян 14-летний Лёня Засыпкин. Он пришёл в штаб вместо односельчан.</p>
+              </article>
+              <article data-panel="place" data-id="yakhroma" hidden>
+                <p class="meta">Дмитровское направление</p>
+                <h3>Яхрома</h3>
+                <p>3–8 декабря 1941 года. Пятнадцатилетний Коля Васильев помогает бойцам в городе, через который немцы пытались выйти к каналу.</p>
+              </article>
+              <article data-panel="place" data-id="klin" hidden>
+                <img class="portrait" src="images/balakirev.jpg" alt="Портрет Миши Балакирева">
+                <p class="meta">Север</p>
+                <h3>Клин</h3>
+                <p>Город освободили 15 декабря. Днём раньше погиб 13-летний Миша Балакирев. В Петровском под Клином Катя и Нюра носили воду пленным.</p>
+              </article>
+              <article data-panel="place" data-id="volokolamsk" hidden>
+                <img class="portrait" src="images/kuznetsov.png" alt="Портрет Бори Кузнецова">
+                <p class="meta">Запад</p>
+                <h3>Волоколамск</h3>
+                <p>19 декабря Боря Кузнецов, около пятнадцати лет, не дал подорвать мост через Городню. Был тяжело ранен и умер весной 1942 года. Медаль «За отвагу».<a class="ref" href="#src-kraiman">1</a></p>
+              </article>
+              <article data-panel="place" data-id="novopetrovskoe" hidden>
+                <p class="meta">Волоколамское шоссе</p>
+                <h3>Новопетровское</h3>
+                <p>17 декабря одиннадцатилетний Петя Кузнецов проводит танк через минное поле.</p>
+              </article>
+              <article data-panel="place" data-id="rogachevo" hidden>
+                <p class="meta">Дмитровский район</p>
+                <h3>Рогачёво</h3>
+                <p>Сережа Агеев, Юра и Коля Репины прячут четверых раненых до 8 декабря. На сельском кладбище есть могила других подростков, погибших за сопротивление.</p>
+              </article>
+              <article data-panel="place" data-id="likhvin" hidden>
+                <p class="meta">Тульское направление · ныне Чекалин</p>
+                <h3>Лихвин</h3>
+                <p>6 ноября 1941 года здесь погиб Саша Чекалин, 16 лет, разведчик отряда «Передовой». Южный фланг битвы за Москву.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <p class="map-note">Расстояния и границы условные. Река на схеме — знак, не русло Москвы.</p>
+      </div>
+    </section>
+
+    <section class="section" id="kartoteka" data-view="kartoteka" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Архив</p>
+          <h2>Картотека</h2>
+          <p class="intro">Короткие карточки для проверки. Полный рассказ лежит в зале. Рядом — страница «Правды», с которой страна узнала имя Тани.</p>
+          <figure class="hall-photo hall-photo-doc">
+            <img src="images/dokument.jpg" alt="Страница газеты «Правда» с очерком «Таня»">
+            <figcaption>«Правда», 27 января 1942 года. Очерк Петра Лидова «Таня» о Зое Космодемьянской.</figcaption>
+          </figure>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <p class="meta">Ф. 01 · Крыша</p>
+            <h3>Пост ПВО</h3>
+            <p>Песок, известь, школьные дежурства. Артамонов, Чистяков, Нефедов, Таланов, Пронин. Всё по очерку Краймана, не по пересказу в соцсетях.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Ф. 02 · Рубеж</p>
+            <h3>Кто копал</h3>
+            <p>Мужчины 15–55, женщины 16–50. Источник — проект «Оборона Москвы» на сайте мэрии. Школьная цифра «около 20 тысяч» — только со ссылкой на Краймана.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Ф. 03 · Лес</p>
+            <h3>Четыре имени</h3>
+            <p>Шумов, Засыпкин, Космодемьянская, Чекалин. Возраст написан рядом с именем, чтобы 18-летнюю Зою не записывали в пионеры.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Ф. 04 · Двор</p>
+            <h3>Тихая помощь</h3>
+            <p>Подвал в Рогачёве, вёдра в Петровском, минное поле в Новопетровском, Яхрома. Здесь нет выдуманных цитат.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Ф. 05 · Награда</p>
+            <h3>Что проставлено</h3>
+            <p>Орден Ленина — Шумов. Герой Советского Союза — Космодемьянская и Чекалин. «Знак Почёта», «За боевые заслуги», «За отвагу» — только там, где награда названа в источнике.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Ф. 06 · Имена</p>
+            <h3>Кто назван</h3>
+            <p>Внизу страницы собран список всех людей музея: возраст, место и зал, в котором о них рассказано.</p>
+          </article>
+        </div>
+
+        <div class="slots">
+          <article class="slot">
+            <p class="meta">Мультимедиа · звук</p>
+            <h3>Место для голоса</h3>
+            <p>Запишите 40–60 секунд спокойного чтения любой карточки. Сохраните файл как <code>audio/chtenie.mp3</code> и вставьте сюда тег <code>audio</code>. Чужую музыку и чужие записи без права лучше не ставить.</p>
+          </article>
+          <article class="slot">
+            <p class="meta">Мультимедиа · кино</p>
+            <h3>Место для хроники</h3>
+            <p>Подойдёт открытый ролик об обороне Москвы, например материалы проекта города: <a href="https://www.mos.ru/city/projects/may-defense/" target="_blank" rel="noopener">mos.ru/city/projects/may-defense</a>. Вставьте ссылку или локальный файл и подпишите, что именно на экране.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="imena" data-view="imena" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Зал 06</p>
+          <h2>Именной список</h2>
+          <p class="intro">Все, кто назван в музее. Сведения взяты из опубликованных биографий и очерков.</p>
+        </div>
+        <ul class="name-list">
+          <li><a href="#krysha">Лева Артамонов</a><span>5 класс, школа № 237, крыши Москвы</span></li>
+          <li><a href="#krysha">Анатолий Чистяков</a><span>Подрядный переулок, орден «Знак Почёта»</span></li>
+          <li><a href="#krysha">Женя Нефедов и Володя Таланов</a><span>Школа № 210, медаль «За боевые заслуги»</span></li>
+          <li><a href="#krysha">Серёжа Пронин</a><span>Школа № 627, пожарная команда</span></li>
+          <li><a href="#dvor">Сережа Агеев, Юра и Коля Репины</a><span>Рогачёво, прятали четверых раненых</span></li>
+          <li><a href="#dvor">Катя Дудукина и Нюра Чесалина</a><span>14 лет, Петровское, вода пленным</span></li>
+          <li><a href="#dvor">Петя Кузнецов</a><span>11 лет, Новопетровское, проход через мины</span></li>
+          <li><a href="#dvor">Коля Васильев</a><span>15 лет, Яхрома, 3–8 декабря 1941</span></li>
+          <li class="has-photo"><img class="portrait" src="images/balakirev.jpg" alt=""><div><a href="#karta">Миша Балакирев</a><span>13 лет, Клин, погиб 14 декабря 1941</span></div></li>
+          <li class="has-photo"><img class="portrait" src="images/kuznetsov.png" alt=""><div><a href="#karta">Боря Кузнецов</a><span>около 15 лет, Волоколамск, мост через Городню</span></div></li>
+          <li><a href="#les">Толя Шумов</a><span>16 лет, Осташёво, разведчик, орден Ленина</span></li>
+          <li class="has-photo"><img class="portrait" src="images/kolyadov.jpg" alt=""><div><a href="#les">Володя Колядов</a><span>15 лет, Осташёво, орден Красного Знамени</span></div></li>
+          <li><a href="#les">Юра Сухнев и Шура Воронова</a><span>тот же отряд под Волоколамском</span></li>
+          <li><a href="#les">Лёня Засыпкин</a><span>14 лет, Межутино, 2 ноября 1941</span></li>
+          <li><a href="#les">Зоя Космодемьянская</a><span>18 лет, школа № 201, Петрищево</span></li>
+          <li><a href="#les">Саша Чекалин</a><span>16 лет, Лихвин, отряд «Передовой»</span></li>
+          <li><a href="#vozrast">Тимофей Лаврищев</a><span>18 лет, дивизия ополчения, переправа через Истру</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="istochniki" data-view="home">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Сноски</p>
+          <h2>Откуда сведения</h2>
+        </div>
+        <ol class="sources">
+          <li id="src-kraiman">Крайман М. И. Юные защитники Москвы. Методический очерк экскурсионных маршрутов. <a href="https://tyr-zo.narod.ru/met/kraiman/kr12.html" target="_blank" rel="noopener">tyr-zo.narod.ru</a>. По этому тексту даны имена и награды школьников Москвы и области. Цифры «около 20 тысяч» и «около 40 тысяч» оставлены как цифры очерка.</li>
+          <li id="src-shumov">Виртуальная энциклопедия «Дети-герои». Шумов Анатолий Петрович, 22.12.1924–30.11.1941, Осташёво: истребительный батальон, отряд Проскунина, орден Ленина, школа его имени. <a href="https://www.deti-geroi.ru/moskva-volokolamsk.php?page=shumov-anatolij" target="_blank" rel="noopener">deti-geroi.ru</a>.</li>
+          <li id="src-zoya">РИА Новости. Биография Зои Космодемьянской, 13.09.2023. <a href="https://ria.ru/20230913/kosmodemyanskaya-1895612040.html" target="_blank" rel="noopener">ria.ru</a>.</li>
+          <li id="src-chekalin">Герои страны. Чекалин Александр Павлович, 25.03.1925–06.11.1941, Герой Советского Союза (04.02.1942). <a href="https://warheroes.ru/hero/hero.asp?Hero_id=297" target="_blank" rel="noopener">warheroes.ru</a>.</li>
+          <li id="src-mos">Оборона Москвы. Проект сайта Москвы: кто строил рубежи. <a href="https://www.mos.ru/city/projects/may-defense/" target="_blank" rel="noopener">mos.ru</a>.</li>
+          <li id="src-kolyadov">Портреты, которых нет в очерке Краймана. Колядов Владимир Сергеевич, 25.04.1926–09.01.1942: <a href="https://ru.wikipedia.org/wiki/Колядов,_Владимир_Сергеевич" target="_blank" rel="noopener">Википедия</a>. Балакирев Михаил Никитич: <a href="https://ru.wikipedia.org/wiki/Балакирев,_Михаил_Никитич" target="_blank" rel="noopener">Википедия</a>. Снимок Бори Кузнецова — единственный сохранившийся, по публикации об освобождении Волоколамска.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ЗАПОЛНИТЬ: авторы. Эти строки нужны в письме на AVParfenova@fa.ru -->
+    <section class="section credits" id="avtory" data-view="home">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Титул работы</p>
+          <h2>Авторы</h2>
+        </div>
+        <dl class="sheet">
+          <div>
+            <dt>Автор</dt>
+            <dd class="fill">Фамилия Имя Отчество</dd>
+          </div>
+          <div>
+            <dt>Соавтор</dt>
+            <dd class="fill">Если работа одна, удалите эту строку</dd>
+          </div>
+          <div>
+            <dt>Группа</dt>
+            <dd class="fill">Номер группы</dd>
+          </div>
+          <div>
+            <dt>Руководитель</dt>
+            <dd class="fill">ФИО преподавателя</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Конкурс «Страницы народного подвига. Битва за Москву». Номинация о детях и подростках в обороне Москвы.</p>
+      <p>Колледж информатики и программирования Финансового университета. Срок сдачи работы — 5 декабря 2026 года.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <style>[hidden] { display: block !important; }</style>
+  </noscript>
+  <script src="js/museum.js"></script>
+</body>
+</html>

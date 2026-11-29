@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Москва не спала — тыл столицы, 1941–1942</title>
+<meta name="description" content="Интерактивный портал о повседневной жизни и тыле Москвы в Битве за Москву, 1941–1942.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15120f;--coal:#211c17;--frost:#e4eaee;--red:#b3201a;--brass:#c9a24b;--moss:#7b7a4a;--mute:#a09a8f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--ink);color:var(--frost);font:18px/1.7 'PT Serif',Georgia,serif}
+h1,h2,h3,.od{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;line-height:1.05;margin:0}
+a{color:var(--brass)}
+button{font:inherit;color:inherit;cursor:pointer}
+p,h1,h2,h3,li,figcaption,span,time,dd,dt,small,label,.lead{cursor:default}
+input,textarea{cursor:text;caret-color:auto}
+:focus,:focus-visible{outline:none}
+.city,.city:focus,.city:focus-visible,svg.map,svg.map *{outline:none;cursor:default}
+.city text{user-select:none;-webkit-user-select:none}
+#ld{position:fixed;inset:0;z-index:99;background:#0c0a08;display:grid;place-items:center;text-align:center;transition:opacity 1s,visibility 1s}
+#ld.off{opacity:0;visibility:hidden;pointer-events:none}
+#ld .t{font-family:Oswald,sans-serif;letter-spacing:.2em;color:var(--brass);font-size:1rem;min-height:1.6em}
+#ld .d{font-family:Oswald,sans-serif;font-size:clamp(2.6rem,10vw,6rem);font-weight:700;margin:.3em 0}
+#ld .b{width:min(320px,70vw);height:3px;background:#332d26;margin:0 auto}
+#ld .b i{display:block;height:100%;width:0;background:var(--red)}
+#ld .k{color:var(--mute);font-size:.8rem;margin-top:1em}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:1.4rem;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 5vw 12px;background:linear-gradient(#15120fee,#15120f00);overflow-x:auto;white-space:nowrap}
+nav a{font-family:Oswald,sans-serif;text-decoration:none;color:var(--frost);font-size:.95rem}
+nav a:hover{color:var(--brass)}
+nav b{font-family:Oswald,sans-serif;color:var(--red);margin-right:auto;font-size:1.1rem}
+#snd{background:none;border:1px solid #5a5247;padding:2px 10px;border-radius:2px;font-family:Oswald,sans-serif;font-size:.85rem}
+#snd[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 9vh;overflow:hidden;background:radial-gradient(120% 80% at 50% 100%,#3a2a20,#15120f 70%)}
+#sn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sl{position:absolute;bottom:-10px;width:170px;height:125vh;clip-path:polygon(50% 100%,0 0,100% 0);background:linear-gradient(#e4eaee00,#e4eaee2e 60%,#e4eaee55);transform-origin:50% 100%;animation:sw 9s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-32deg)}to{transform:rotate(30deg)}}
+.hz{position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,#0c0a08 85%);z-index:1}
+#hero .in{position:relative;z-index:2;max-width:1100px}
+#hero small{display:block;font-family:Oswald,sans-serif;color:var(--brass);font-size:1.05rem;letter-spacing:.06em;margin-bottom:1rem}
+#hero h1{font-size:clamp(3.4rem,13vw,10.5rem);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 0 40px #b3201a66;animation:fk 6s infinite}
+#hero h1 span{display:block;color:var(--red)}
+@keyframes fk{0%,92%,96%,100%{opacity:1}93%{opacity:.78}95%{opacity:.92}}
+#hero p{max-width:34em;color:#c9cfd3;margin:1.4rem 0 2rem}
+.btn{display:inline-block;background:var(--red);border:0;padding:.7em 1.6em;font-family:Oswald,sans-serif;font-size:1.05rem;text-decoration:none;color:#fff;border-radius:2px}
+.btn:hover{background:#d02a22}
+.btn.g{background:none;border:1px solid var(--brass);color:var(--brass)}
+section{padding:110px 6vw 90px;position:relative}
+.wr{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(2.2rem,6vw,4.2rem);padding-left:.5em;border-left:8px solid var(--red);margin-bottom:.5em}
+.lead{max-width:38em;color:#c4c8c9;margin:0 0 3rem}
+#tl{background:var(--coal)}
+.ln{position:relative;margin-left:8px;padding-left:34px;border-left:2px solid #4a4238}
+.ln .fill{position:absolute;left:-2px;top:0;width:2px;background:var(--red);height:0;box-shadow:0 0 12px var(--red)}
+.ev{position:relative;padding-bottom:2.6rem;opacity:0;transform:translateX(-18px);transition:.7s}
+.ev.in{opacity:1;transform:none}
+.ev::before{content:"";position:absolute;left:-43px;top:.45rem;width:16px;height:16px;background:var(--ink);border:3px solid var(--brass);transform:rotate(45deg)}
+.ev.in::before{background:var(--red)}
+.ev time{font-family:Oswald,sans-serif;color:var(--brass);font-size:1.15rem}
+.ev h3{font-size:1.7rem;margin:.1em 0 .3em}
+.ev p{margin:0;max-width:40em;color:#c4c8c9}
+.ev.v h3{color:#fff}
+#mp{background:#100d0b}
+.mw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem;align-items:start}
+@media(max-width:820px){
+  .mw{grid-template-columns:1fr}
+  nav{gap:.7rem}
+  nav b{margin-right:.5rem;font-size:.95rem}
+  nav a,#snd{font-size:.85rem}
+}
+svg.map{width:100%;height:auto;background:#1a1612;border:1px solid #4a4238}
+.tg{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap}
+.tg button{background:none;border:1px solid #5a5247;padding:.4em 1em;font-family:Oswald,sans-serif;border-radius:2px}
+.tg button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.fl{fill:none;stroke-width:5;stroke-dasharray:12 9;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-21}}
+.city{cursor:default;pointer-events:bounding-box;outline:none}
+.city circle{fill:var(--brass);stroke:var(--ink);stroke-width:3;transition:r .2s}
+.city:hover circle,.city.on circle{r:11;fill:#fff}
+.city text{font-family:Oswald,sans-serif;font-size:15px;fill:var(--frost);pointer-events:none}
+.pulse{animation:pl 2s ease-out infinite;transform-origin:340px 265px}
+@keyframes pl{from{transform:scale(.4);opacity:.9}to{transform:scale(2.4);opacity:0}}
+#ci{border-left:4px solid var(--brass);padding:.4rem 0 .4rem 1.2rem;min-height:12em}
+#ci h3{font-size:2rem;margin-bottom:.4rem}
+#ci p{margin:.4rem 0;color:#c4c8c9}
+#hr{background:linear-gradient(var(--ink),#1b1712)}
+.hg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:2rem}
+.hc{background:var(--coal);border:1px solid #3d362e;padding:1.2rem;text-align:left;position:relative;overflow:hidden;transition:.25s}
+.hc:hover,.hc[aria-expanded=true]{border-color:var(--red);transform:translateY(-4px)}
+.hc .st{width:34px;height:34px;background:var(--red);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);margin-bottom:.8rem}
+.hc.nw .st{background:var(--moss)}
+.hc h3{font-size:1.5rem}
+.hc span{color:var(--mute);font-size:.9rem}
+#hp{background:var(--coal);border-left:8px solid var(--brass);padding:1.6rem 2rem;min-height:9em}
+#hp h3{font-size:2.2rem;margin-bottom:.5rem}
+#hp p{margin:.4rem 0;max-width:42em}
+.shot{margin:0 0 2rem}
+.shot img{width:100%;max-height:480px;object-fit:cover;display:block;border:1px solid #3d362e;filter:contrast(1.05)}
+.shot.full{max-width:460px}
+.shot.full img{width:100%;max-height:none;height:auto;object-fit:contain;object-position:center top}
+.shot figcaption{color:var(--mute);font-size:.92rem;margin-top:.55rem}
+.ph{margin:.8rem 0 0}
+.ph img{width:100%;max-height:280px;object-fit:cover;object-position:center;display:block;border:1px solid #3d362e}
+.ph img[src*="kartochka"]{width:auto;max-width:min(100%,340px);height:auto;max-height:none;object-fit:contain;background:transparent;margin-inline:auto}
+.ph.up img{object-position:center 12%}
+.ph figcaption,.gap{color:var(--mute);font-size:.84rem;line-height:1.45;margin-top:.4rem}
+.ev p.gap{margin-top:.55rem}
+.hc{padding:0}
+.hc .bd{padding:1rem 1.1rem 1.15rem}
+.hc .st{margin:1rem 1.1rem 0}
+.hc .ph{margin:0}
+.hc .ph img{height:156px;max-height:156px;border:0}
+.hc .ph img[src*="kartochka"]{width:100%;height:auto;max-height:none;object-fit:contain;background:transparent;margin:0}
+.hc .ph figcaption,.hc .ph .cap{padding:.4rem .75rem 0;margin:0;color:var(--mute);font-size:.84rem;line-height:1.45}
+.cd p.gap{margin-top:.7rem;color:var(--mute);font-size:.84rem;line-height:1.45}
+.hc h3{font-size:1.35rem;line-height:1.15}
+#hp .ph img{max-height:360px}
+#hp .ph img[src*="kartochka"]{width:auto;max-width:min(100%,340px);height:auto;max-height:none;object-fit:contain;background:transparent}
+#ci .ph img{max-height:240px}
+.cd .ph{margin:-1.2rem -1.3rem .8rem}
+.cd .ph img{max-height:200px;border:0}
+.cd .ph figcaption{padding:.45rem 1.3rem 0}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cd{background:var(--coal);padding:1.2rem 1.3rem 1.35rem;border-top:3px solid var(--moss)}
+.cd h3{font-size:1.45rem;margin-bottom:.5rem}
+.cd p{margin:0;color:#c4c8c9;font-size:.98rem;line-height:1.6}
+#bk{background:#100d0b}
+#cu{background:var(--coal)}
+#src{background:#100d0b}
+.sources{margin:0;padding-left:1.2rem;color:#c4c8c9;max-width:46em}
+.sources li{margin:0 0 1rem}
+.sheet{display:grid;gap:12px;margin-top:1.5rem}
+.sheet div{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:.6rem 1rem;border-bottom:1px solid #3d362e;padding-bottom:.7rem}
+.sheet dt{font-family:Oswald,sans-serif;color:var(--brass)}
+.sheet dd{margin:0}
+.sheet .fill{color:var(--mute)}
+@media(max-width:640px){.sheet div{grid-template-columns:1fr}}
+.fm{display:grid;gap:12px;background:#f0e9d8;color:#2a241c;padding:1.6rem;transform:rotate(-.6deg);box-shadow:0 18px 40px #0009}
+.fm h3{color:var(--red);font-size:1.6rem}
+.fm input,.fm textarea{width:100%;font:inherit;padding:.5em;border:1px solid #b9ae95;background:#fbf7ec;color:#2a241c}
+.fm label{font-size:.9rem;font-weight:700}
+.aw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2.5rem;align-items:start}
+@media(max-width:820px){.aw{grid-template-columns:1fr}.fm{transform:none}}
+#ar{display:grid;gap:16px}
+.dl{display:flex;gap:1rem;background:#f0e9d8;color:#2a241c;padding:1rem;border-left:8px solid var(--red);animation:dr .6s}
+@keyframes dr{from{transform:translateY(-20px) rotate(2deg);opacity:0}}
+.dl img{width:110px;height:140px;object-fit:cover;filter:sepia(.7) contrast(1.05)}
+.dl h3{color:var(--red);font-size:1.4rem}
+.dl p{margin:.2rem 0;font-size:.95rem;line-height:1.5}
+.em{color:var(--mute);border:1px dashed #5a5247;padding:1.2rem}
+.cn{display:flex;align-items:center;gap:1.4rem;margin:0 0 2rem;flex-wrap:wrap}
+.fr{width:30px;height:62px;position:relative}
+.fr i{position:absolute;bottom:0;left:50%;width:6px;height:28px;margin-left:-3px;background:#e9dcc0}
+.fr b{position:absolute;bottom:26px;left:50%;width:16px;height:28px;margin-left:-8px;background:radial-gradient(#fff,#ffb833 45%,#d9501e);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fc .25s infinite alternate;filter:blur(.4px)}
+@keyframes fc{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.1) rotate(3deg)}}
+#cc{font-family:Oswald,sans-serif;font-size:1.3rem;color:var(--brass)}
+footer{padding:60px 6vw 40px;background:#0c0a08;color:var(--mute);font-size:.9rem;text-align:center}
+footer b{color:var(--frost);font-family:Oswald,sans-serif;font-size:1.3rem;display:block;margin-bottom:.4rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="ld" role="status">
+  <div>
+    <div class="t" id="lt"></div>
+    <div class="d" id="ldd">18.07.1941</div>
+    <div class="b"><i id="lb"></i></div>
+    <div class="k">Загрузка архива, подождите</div>
+  </div>
+</div>
+
+<nav>
+  <b>★ Москва не спала</b>
+  <a href="#tl">Хроника</a>
+  <a href="#mp">Карта</a>
+  <a href="#hr">Люди</a>
+  <a href="#bk">Тыл</a>
+  <a href="#cu">Голос</a>
+  <a href="#ar">Семейный архив</a>
+  <a href="#src">Источники</a>
+  <button id="snd" aria-pressed="false" title="Учебный звук воздушной тревоги">Сирена: выкл</button>
+</nav>
+
+<header id="hero">
+  <canvas id="sn"></canvas>
+  <div class="sl" style="left:12%"></div>
+  <div class="sl" style="left:62%;animation-delay:-4s;animation-duration:11s"></div>
+  <div class="hz"></div>
+  <div class="in">
+    <small>85 лет контрнаступления под Москвой · тыл столицы · 1941–1942</small>
+    <h1>Москва<span>не спала</span></h1>
+    <p>Пока фронт стоял в нескольких десятках километров, город жил по карточкам, сиренам и ночным сменам. Этот портал — о метро, цехах, госпиталях и очередях, без которых декабрьский удар не состоялся бы.</p>
+    <a class="btn" href="#tl">Войти в хронику</a>
+    <a class="btn g" href="#ar">Добавить человека своей семьи</a>
+  </div>
+</header>
+
+<section id="tl">
+  <div class="wr">
+    <h2>Хроника тыла</h2>
+    <p class="lead">Битву за Москву считают с 30 сентября 1941 года по 20 апреля 1942 года. Ниже — даты, по которым жил сам город: хлеб, налёт, эвакуация, парад. Красная линия ведёт по календарю.</p>
+    <div class="ln" id="lnn"><div class="fill" id="fill"></div></div>
+  </div>
+</section>
+
+<section id="mp">
+  <div class="wr">
+    <h2>Карта города</h2>
+    <p class="lead">Схема Москвы не в масштабе. Кольца — знак центра, не точное Садовое и Бульварное. Переключайте фазу и нажимайте на точки.</p>
+    <div class="tg">
+      <button id="p1" aria-pressed="true">Июль – октябрь: налёты и эвакуация</button>
+      <button id="p2" aria-pressed="false">Ноябрь – апрель: город держится</button>
+    </div>
+    <div class="mw">
+      <svg class="map" viewBox="0 0 700 500" role="img" aria-label="Условная схема Москвы в 1941 году">
+        <defs>
+          <pattern id="gd" width="35" height="35" patternUnits="userSpaceOnUse">
+            <path d="M35 0H0V35" fill="none" stroke="#2b251f" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="700" height="500" fill="url(#gd)"/>
+        <ellipse cx="340" cy="250" rx="250" ry="180" fill="none" stroke="#7b7a4a" stroke-width="2" stroke-dasharray="3 7"/>
+        <ellipse cx="340" cy="250" rx="120" ry="90" fill="none" stroke="#c9a24b" stroke-width="2" stroke-dasharray="3 7"/>
+        <text x="500" y="58" fill="#7b7a4a" font-size="13" font-family="Oswald">Город, условно</text>
+        <text x="248" y="248" fill="#c9a24b" font-size="13" font-family="Oswald">Центр</text>
+        <path d="M30 360 C 150 330 240 410 360 350 C 480 290 560 410 680 340" fill="none" stroke="#3d5c5c" stroke-width="3"/>
+        <text x="40" y="392" fill="#7b9a9a" font-size="13" font-family="Oswald">Москва-река, условно</text>
+        <g id="g1">
+          <path class="fl" stroke="#d02a22" d="M24 70 L150 130"/>
+          <path class="fl" stroke="#d02a22" d="M676 64 L540 130"/>
+          <path class="fl" stroke="#d02a22" d="M28 455 L150 370"/>
+          <path class="fl" stroke="#d02a22" d="M672 448 L540 370"/>
+        </g>
+        <g id="g2" style="display:none">
+          <path class="fl" stroke="#c9a24b" d="M545 300 L180 200"/>
+          <path class="fl" stroke="#c9a24b" d="M455 415 L180 250"/>
+          <path class="fl" stroke="#c9a24b" d="M340 265 L120 105"/>
+        </g>
+        <circle class="pulse" cx="340" cy="265" r="28" fill="none" stroke="#b3201a" stroke-width="3"/>
+        <g id="cts"></g>
+      </svg>
+      <div id="ci" aria-live="polite">
+        <h3>Выберите точку</h3>
+        <p>Нажмите на отметку — расскажем, чем это место было для города осенью и зимой 1941 года.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hr">
+  <div class="wr">
+    <h2>Кто держал город</h2>
+    <p class="lead">Здесь нет списка полководцев битвы. Здесь те, без кого Москва как город не дожила бы до декабрьского удара. Выберите карточку.</p>
+    <div class="hg" id="hg"></div>
+    <div id="hp" aria-live="polite">
+      <h3>Имена и безымянные смены</h3>
+      <p>Нажмите на любую карточку, чтобы открыть досье.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bk">
+  <div class="wr">
+    <h2>Москва в осаде: жизнь тыла</h2>
+    <p class="lead">Битва шла не только на передовой. Метро, завод, вокзал, госпиталь и квартира работали на фронт каждый день.</p>
+    <figure class="shot">
+      <img src="images/rubezh.jpg" alt="Зимняя московская улица: жители среди противотанковых ежей, на переднем плане горит обломок">
+      <figcaption>Московская улица, зима 1941 года. Противотанковые ежи и жители на разборе. Город к бою готовили не только сапёры.</figcaption>
+    </figure>
+    <figure class="shot full">
+      <img src="images/tyl/opolchenie.jpg" alt="Двое рабочих-ополченцев в ватниках и меховых шапках, с винтовками, в полный рост">
+      <figcaption>Московские рабочие-ополченцы, в полный рост. РИА Новости, CC BY-SA 3.0.</figcaption>
+    </figure>
+    <div class="gr" id="gt"></div>
+  </div>
+</section>
+
+<section id="cu">
+  <div class="wr">
+    <h2>Голос города</h2>
+    <p class="lead">Так Москва звучала для страны: песня на вокзале, сводка по радио и парад, который слышали под канонаду.</p>
+    <div class="gr" id="gc"></div>
+  </div>
+</section>
+
+<section id="ar">
+  <div class="wr">
+    <h2>Семейный архив</h2>
+    <p class="lead">Положение конкурса просит историю родственника или близкого друга семьи: участника битвы, ополченца, работника тыла, врача, железнодорожника. Чужую биографию не подставляйте. Записи остаются только в этом браузере.</p>
+    <div class="cn">
+      <button class="btn g" id="cb" type="button">Зажечь свечу памяти</button>
+      <div class="fr" aria-hidden="true"><i></i><b></b></div>
+      <div id="cc">Свечей зажжено: 0</div>
+    </div>
+    <div class="aw">
+      <form class="fm" id="form">
+        <h3>Новое дело</h3>
+        <div>
+          <label for="fn">Фамилия, имя, отчество</label>
+          <input id="fn" placeholder="Например, Иванова Мария Петровна">
+        </div>
+        <div>
+          <label for="fy">Годы жизни и кем доводится</label>
+          <input id="fy" placeholder="1920–1998, прабабушка">
+        </div>
+        <div>
+          <label for="fp">Где был в 1941–1942</label>
+          <input id="fp" placeholder="Завод, госпиталь, метро, очередь, вокзал">
+        </div>
+        <div>
+          <label for="fs">Один живой факт</label>
+          <textarea id="fs" rows="4" placeholder="Смена, письмо, карточка, эвакуация. Откуда это известно"></textarea>
+        </div>
+        <div>
+          <label for="ff">Фотография из семейного альбома</label>
+          <input id="ff" type="file" accept="image/*">
+        </div>
+        <button class="btn" id="fb" type="submit">Добавить в архив</button>
+      </form>
+      <div id="ar2">
+        <div class="em" id="em">Архив пока пуст. Заполните форму слева, и дело появится здесь.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="src">
+  <div class="wr">
+    <h2>Откуда сведения</h2>
+    <p class="lead">Короткие сноски к фактам на странице. Учебная норма хлеба — не бланк 1941 года. Звук сирены синтезирован и не является архивной записью.</p>
+    <ol class="sources">
+      <li>Парад на Красной площади 7 ноября 1941 года. Эвакуация 15 октября, события 16 октября, заседание на «Маяковской» 6 ноября, начало парада в 8:00, командование П. А. Артемьева, приём парада С. М. Будённым, работа Ю. Б. Левитана из Свердловска. <a href="https://ru.wikipedia.org/wiki/Парад_на_Красной_площади_7_ноября_1941_года" target="_blank" rel="noopener">Википедия</a>.</li>
+      <li>Бармин, Владимир Павлович. В 1941 году главный конструктор бюро завода «Компрессор», серийные пусковые установки БМ-13. <a href="https://ru.wikipedia.org/wiki/Бармин,_Владимир_Павлович" target="_blank" rel="noopener">Википедия</a>.</li>
+      <li>Оборона Москвы. Рубежи строили жители города, мужчины 15–55 лет и женщины 16–50 лет. <a href="https://www.mos.ru/city/projects/may-defense/" target="_blank" rel="noopener">mos.ru</a>.</li>
+      <li>Карточная система. Постановление СНК СССР № 1882 от 18 июля 1941 года ввело карточки в Москве и Ленинграде. Бланк стоил 10 копеек. Суточные нормы хлеба 800, 600 и 400 граммов — для рабочих, служащих, иждивенцев и детей до 12 лет. <a href="https://ru.wikipedia.org/wiki/Карточная_система" target="_blank" rel="noopener">Википедия</a>.</li>
+      <li>Кинохроника парада: <a href="https://archive.org/details/ParadeOnRedSquareOnNovember7th1941" target="_blank" rel="noopener">Internet Archive</a>.</li>
+      <li>Фотографии. Кадры РИА Новости на Викискладе опубликованы под лицензией CC BY-SA 3.0. Портрет Бармина, 1946 год, — mos.ru, CC BY 4.0. Портрет Агапкина датирован 1910-ми годами, общественное достояние. Оркестр парада — фото В. Малышева, Главархив Москвы, CC BY 4.0. Левитан у микрофона — CC BY 4.0. Зал «Маяковской» — фото Дона Монтгомери, ВМС США, 19 сентября 1985 года, общественное достояние. Маскировка Большого театра и чтение доклада 6 ноября — файлы Викисклада. Карточка в хронике и в карточке «Очередь за хлеб» — ленинградская, декабрь 1941 года, не московский бланк. Снимок сделан в зале Монумента героическим защитникам Ленинграда, общественное достояние. Где снимка нет, на странице написано: фото в открытом архиве нет.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <b>Страницы народного подвига. Битва за Москву</b>
+  Конкурсная работа Колледжа информатики и программирования Финансового университета при Правительстве РФ.<br>
+  Тема: повседневная жизнь и тыл Москвы в 1941–1942 годах.<br><br>
+  Авторы: Шкуратов Константин, Старцева Анастасия, Чеснокова Вероника, группа ИСИП-625.<br>
+  Научный руководитель: Шкурина Елизавета Сергеевна.
+</footer>
+
+<script>
+const E = [
+  ["24 июня 1941", "«Священная война»", "В «Известиях» и «Красной звезде» напечатана песня Лебедева-Кумача и Александрова. На Белорусском вокзале её пели уходящим эшелонам.", 0, "", "Фото в открытом архиве нет."],
+  ["18 июля 1941", "Карточки на хлеб", "Постановление СНК № 1882 вводит карточки в Москве. Рабочему 800 граммов в день, служащему 600, иждивенцу и ребёнку до 12 лет 400. Бланк стоил 10 копеек.", 0, "images/tyl/kartochka-leningrad.jpg", "Это ленинградская карточка на хлеб, декабрь 1941 года. Не московский бланк."],
+  ["22 июля 1941", "Первый большой налёт", "На город ложатся зажигалки и фугаски. С этого часа воздушная тревога входит в расписание: крыши, метро, аэростаты.", 0, "images/tyl/nalet.jpg", "Сбитый немецкий самолёт на площади Свердлова, лето 1941 года. Машина упала у Дуплева в Истринском районе 25 июля и была выставлена в городе. РИА Новости, CC BY-SA 3.0."],
+  ["15 октября", "Эвакуация столицы", "Государственный комитет обороны решает вывозить Москву. Станки, наркоматы и люди уходят на восток. Правительство переводят в Куйбышев.", 0, "", "Фото в открытом архиве нет."],
+  ["16 октября", "Московская паника", "Встал транспорт, закрылись магазины, метро закрыли на весь день. По городу шло: столицу сдадут. Этот день потом пришлось собирать заново.", 1, "images/tyl/byt.jpg", "Москва, октябрь–декабрь 1941 года: Манеж, Кремль, газета «Правда». Это будни тех месяцев, не отдельный кадр 16 октября и не очередь за хлебом. РИА Новости, CC BY-SA 3.0."],
+  ["20 октября", "Осадное положение", "С полуночи до пяти утра на улицу только с пропуском. Оборону города возложили на Павла Артемьева. Ритм заводов, которые не вывезли, вернули.", 1, "images/tyl/aerostat.jpg", "Аэростаты заграждения везут по московской улице. РИА Новости, CC BY-SA 3.0."],
+  ["6 ноября", "«Маяковская»", "Торжественное заседание Моссовета проходит под землёй. В зале до двух тысяч человек. Речь передают по радио, потом поют Козловский и Михайлов.", 0, "images/tyl/doklad.jpg", "Политрук П. А. Быков читает артиллеристам текст доклада Сталина от 6 ноября 1941 года. Снимок сделан на фронте, это не зал «Маяковской». Викисклад."],
+  ["7 ноября", "Парад на Красной площади", "Начало в 8:00, на два часа раньше обычного. Шёл снег. Командовал Артемьев, принимал Будённый. После площади части уходили на фронт.", 1, "images/tyl/parad-front.jpg", "Красная площадь, 7 ноября 1941 года: после парада части уходят на фронт. РИА Новости, CC BY-SA 3.0."],
+  ["5–6 декабря", "Контрнаступление", "Снаряды, шинели и хлеб для этого удара уже сделаны в городе, который не уснул в октябре.", 1, "images/tyl/boi.jpg", "Бой в окрестностях Москвы. РИА Новости, CC BY-SA 3.0."],
+  ["20 апреля 1942", "Конец битвы, не конец тыла", "Этой датой принято заканчивать битву за Москву. Столицу не взяли. Карточки, госпитали и ночные смены продолжались ещё три года.", 0, "images/tyl/naro.jpg", "Зима в Подмосковье. РИА Новости подписали кадр как разминирование после освобождения Наро-Фоминска. На снимке сапёры у реки. CC BY-SA 3.0."]
+];
+const C = [
+  ["Красная площадь", 340, 265, "7 ноября 1941 года, восемь утра. Парад в снег, когда фронт в десятках километров. Кремлёвские звёзды к этому утру снова горели: их гасили и укрывали, чтобы город не читался с воздуха. Части после прохода уходили на фронт.", "down", "images/tyl/parad-orkestr.jpg", "Барабанщики на параде 7 ноября 1941 года. Фото В. Малышева, Главархив Москвы, CC BY 4.0."],
+  ["Маяковская", 230, 175, "6 ноября 1941 года заседание, которое обычно держали в Большом, провели на глубокой станции. На платформе поставили кресла и трибуну. На потолке мозаики Дейнеки. Зал собрал до двух тысяч человек.", "left", "images/tyl/metro.jpg", "Зал станции «Маяковская», 19 сентября 1985 года. Фото Дона Монтгомери, ВМС США, общественное достояние. Заседание 6 ноября 1941 года прошло здесь. Это не ночлег по тревоге."],
+  ["Кировская", 490, 210, "Сегодня это «Чистые пруды». Станцию закрыли для пассажиров и отдали службам Генерального штаба. Поезда шли мимо без остановки.", "right", "", "Фото в открытом архиве нет."],
+  ["Белорусский", 115, 95, "В июне отсюда уходили первые эшелоны, и здесь звучала «Священная война». В октябре через вокзалы город и вывозили, и провожал войска. Санитарные поезда вставали под затемнённым перроном.", "right", "", "Фото в открытом архиве нет."],
+  ["Большой театр", 430, 130, "Здание расписали ложными плоскостями, чтобы с воздуха оно не читалось как театр. Поэтому заседание 6 ноября ушло под землю, на «Маяковскую».", "right", "images/tyl/bolshoi.jpg", "Маскировка Большого театра: крышу расписали, чтобы здание не читалось с воздуха. Викисклад."],
+  ["Компрессор", 575, 300, "Шоссе Энтузиастов. До войны завод делал компрессоры. Летом 1941-го его поставили на пусковые установки БМ-13, «катюши». Конструкторское бюро вёл Владимир Бармин.", "left", "", "Фото в открытом архиве нет."],
+  ["ЗИС", 470, 415, "Завод имени Сталина, сегодняшний ЗИЛ. В октябре часть оборудования вывезли в Ульяновск и Миасс. Цеха, которые остались, ремонтировали технику и держали выпуск для фронта. Шасси «катюши» — ЗИС-6.", "left", "", "Фото в открытом архиве нет."],
+  ["Улицы", 130, 300, "Ежи, щели, бумажные кресты на окнах, очереди за хлебом. На проекте «Оборона Москвы» сказано: основную часть рубежей сделали жители, мужчины от 15 до 55 лет и женщины от 16 до 50.", "right", "images/tyl/rubezh-stroika.jpg", "Москвичи роют укрепления, 1941 год. РИА Новости, CC BY-SA 3.0."]
+];
+const H = [
+  ["Владимир Бармин", "Конструктор «Катюш»", "В 1941 году главный конструктор бюро завода «Компрессор». Серийные установки БМ-13 уходили на фронт с заводского двора. Шасси давал ЗИС-6. Позже Бармин станет академиком. Зимой 1941-го он был заводским конструктором.", 1, "images/tyl/barmin.jpg", "Портрет 1946 года", "Владимир Бармин, портрет 1946 года. mos.ru, CC BY 4.0.", 1],
+  ["Павел Артемьев", "Оборона города и парад", "Командующий Московским военным округом. С 20 октября 1941 года, после постановления ГКО № 813, на нём оборона Москвы в осадном положении. 7 ноября командовал парадом. Принимал парад маршал Семён Будённый.", 1, "images/tyl/parad-front.jpg", "Портрета нет, это парад", "Парад 7 ноября 1941 года. РИА Новости, CC BY-SA 3.0."],
+  ["Юрий Левитан", "Голос сводок", "Сводка начиналась словами «Говорит Москва. От Советского информбюро». В месяцы эвакуации диктор читал это из Свердловска. Для слушателя столица всё равно оставалась на месте.", 1, "images/tyl/levitan.jpg", "У микрофона, 1940-е", "Юрий Левитан у микрофона, 1940-е годы. Викисклад, CC BY 4.0."],
+  ["Василий Агапкин", "Оркестр парада", "Автор «Прощания славянки». 7 ноября 1941 года вёл сводный оркестр на Красной площади. Снег закрывал город от налёта. После площади части уходили на запад.", 1, "images/tyl/agapkin.jpg", "Портрет 1910-х годов", "Василий Агапкин. Этот портрет датирован 1910-ми годами, это не съёмка 1941 года. Общественное достояние.", "images/tyl/parad-orkestr.jpg", "Сводный оркестр на параде 7 ноября 1941 года. Агапкин вёл оркестр в это утро. Фото В. Малышева, Главархив Москвы, CC BY 4.0."],
+  ["Работницы цехов", "Смена вместо ушедших", "Мужчин забрали на фронт. К станкам встали женщины и подростки. Смена длилась столько, сколько нужно было снаряду. Эвакуация ЗИСа разорвала завод на две части: одна уехала, другая продолжала работать.", 0, "images/tyl/zavod.jpg", "Московский завод, 1941", "Сборка авиабомб на одном из московских заводов, 1941 год. Женщины у станков. Это не цех «Компрессора» и не «катюша». РИА Новости, CC BY-SA 3.0."],
+  ["Метрополитеновцы", "Убежище и штаб", "По тревоге поезда останавливали, напряжение с контактного рельса снимали, людей пускали на платформы и в тоннели. 16 октября метро закрыли целиком: станции готовили к уничтожению на случай сдачи города. Это единственный такой день. Движение потом вернули.", 0, "images/tyl/metro.jpg", "Зал в 1985 году", "Станция «Маяковская», 19 сентября 1985 года. Фото Дона Монтгомери, общественное достояние."],
+  ["Врачи и доноры", "Госпитальный город", "Раненых встречали у вокзалов. Школу, институт, гостиницу разворачивали как эвакогоспиталь. Москвичи сдавали кровь. Это тихое дело не попадало в сводку наступления.", 0, "images/tyl/gospital.jpg", "Санитарный отряд, 1941", "Санитарный отряд на московской улице, 1941 год. Это колонна на улице, не палата госпиталя. РИА Новости, CC BY-SA 3.0."],
+  ["Очередь за хлебом", "Каждый день битвы", "18 июля 1941 года карточки ввели постановлением СНК № 1882. Рабочему и инженеру 800 граммов, служащему 600, иждивенцу и ребёнку до 12 лет 400. Это порог июля, не ведомость на всю зиму. Очередь стояла до весны и дальше.", 0, "images/tyl/kartochka-leningrad.jpg", "Ленинградская карточка", "Это ленинградская карточка на хлеб, декабрь 1941 года. Не московский бланк."]
+];
+const T = [
+  ["Метро как убежище", "С 22 июля 1941 года станция ночью становилась спальней: одеяло, котелок, дети между колоннами. 6 ноября «Маяковская» была залом заседания. «Кировская» была штабом.", "images/tyl/metro.jpg", "Зал «Маяковской» в 1985 году, не ночлег 1941-го. Заседание 6 ноября прошло в этом зале. Фото Дона Монтгомери, ВМС США, общественное достояние."],
+  ["Завод «Компрессор»", "Пусковые установки БМ-13 собирали на шоссе Энтузиастов. «Катюша» для фронта под Москвой начиналась на этом дворе. Лозунг тыла был короткий: всё для фронта, всё для победы.", "", "Фото в открытом архиве нет."],
+  ["16 октября", "День паники, не «трудового подвига». Встал транспорт, отключили отопление, Госбанк вывозил наличные. Сталин из Москвы не уехал. 19 октября вышло постановление ГКО № 813, с 20-го город жил по осадным правилам.", "images/tyl/byt.jpg", "Москва, октябрь–декабрь 1941 года. Будни тех месяцев, не отдельный кадр 16 октября. РИА Новости, CC BY-SA 3.0."],
+  ["Госпиталь", "Коридор, где в сентябре ещё висел звонок на урок, к ноябрю пах карболкой. Носилки, учёт, сортировка. Кто мог идти сам, шёл. Город в эти часы был продолжением медсанбата.", "images/tyl/gospital.jpg", "Санитарный отряд на московской улице, 1941 год. Это не палата. РИА Новости, CC BY-SA 3.0."],
+  ["Квартира", "Окна закрыты, фонари погашены, фары сужены до щели. На стёкла клеили бумажные кресты. Осенью по городу собирали валенки и варежки: морозы в Подмосковье уходили за тридцать.", "", "Фото в открытом архиве нет."],
+  ["Школа и дети", "1 сентября 1941 года учебный год начался. Потом часть зданий отдали госпиталям, уроки рвала сирена, многих детей увезли с эвакуацией. На крышах дежурили с песком и щипцами.", "images/tyl/zazhigalki.jpg", "Боец учит москвичей тушить зажигательные бомбы. Площадь Свердлова, 1941 год. РИА Новости, CC BY-SA 3.0."]
+];
+const Cu = [
+  ["«Священная война»", "Песня на стихи Лебедева-Кумача и музыку Александрова. 24 июня 1941 года её напечатали «Известия» и «Красная звезда». На Белорусском вокзале она провожала эшелоны.", "", "Фото в открытом архиве нет."],
+  ["«Говорит Москва»", "Юрий Левитан читал сводки Совинформбюро. В эвакуации микрофон стоял в Свердловске, а первые слова оставались московскими: страна должна была слышать, что столица на месте.", "images/tyl/levitan.jpg", "Юрий Левитан у микрофона, 1940-е годы. Викисклад, CC BY 4.0."],
+  ["Парад 7 ноября", "Кинохроника парада лежит в открытом архиве. Ролик смотрят по ссылке, для этого нужен интернет. На площади в то утро играл оркестр Агапкина, и снег закрывал город от налёта.", "images/tyl/parad-orkestr.jpg", "Барабанщики на параде 7 ноября 1941 года. Фото В. Малышева, Главархив Москвы, CC BY 4.0."]
+];
+
+const $ = s => document.querySelector(s);
+const mk = (t, c, h) => {
+  const e = document.createElement(t);
+  if (c) e.className = c;
+  if (h) e.innerHTML = h;
+  return e;
+};
+
+function photoHTML(src, cap, alt, up) {
+  if (!src) return cap ? `<p class="gap">${cap}</p>` : '';
+  return `<figure class="ph${up ? ' up' : ''}"><img src="${src}" alt="${alt || ''}"><figcaption>${cap || ''}</figcaption></figure>`;
+}
+const ln = $('#lnn');
+E.forEach(e => ln.append(mk('div', 'ev' + (e[3] ? ' v' : ''), `<time>${e[0]}</time><h3>${e[1]}</h3><p>${e[2]}</p>` + photoHTML(e[4], e[5], e[1]))));
+const io = new IntersectionObserver(entries => {
+  entries.forEach(x => { if (x.isIntersecting) x.target.classList.add('in'); });
+}, { threshold: 0.3 });
+document.querySelectorAll('.ev').forEach(e => io.observe(e));
+function sc() {
+  const r = ln.getBoundingClientRect();
+  const p = Math.min(r.height, Math.max(0, innerHeight * 0.6 - r.top));
+  $('#fill').style.height = p + 'px';
+}
+addEventListener('scroll', sc, { passive: true });
+sc();
+
+const cts = document.getElementById('cts');
+C.forEach(c => {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('class', 'city');
+  g.setAttribute('tabindex', '0');
+  g.setAttribute('role', 'button');
+  const ns = 'http://www.w3.org/2000/svg';
+  const side = c[4] || 'right';
+  const tw = c[0].length * 9.2;
+  let tx = c[1] + 14;
+  let ty = c[2] + 5;
+  let anchor = 'start';
+  let x0 = c[1] - 12;
+  let y0 = c[2] - 16;
+  let w = tw + 30;
+  let h = 32;
+  if (side === 'left') {
+    tx = c[1] - 14; ty = c[2] + 5; anchor = 'end';
+    x0 = c[1] - 18 - tw; w = tw + 30;
+  }
+  if (side === 'up') {
+    tx = c[1]; ty = c[2] - 16; anchor = 'middle';
+    x0 = c[1] - tw / 2 - 8; y0 = c[2] - 32; w = tw + 16; h = 48;
+  }
+  if (side === 'down') {
+    tx = c[1]; ty = c[2] + 28; anchor = 'middle';
+    x0 = c[1] - tw / 2 - 8; y0 = c[2] - 14; w = tw + 16; h = 52;
+  }
+  const hit = document.createElementNS(ns, 'rect');
+  hit.setAttribute('x', x0); hit.setAttribute('y', y0);
+  hit.setAttribute('width', w); hit.setAttribute('height', h);
+  hit.setAttribute('fill', 'transparent');
+  const dot = document.createElementNS(ns, 'circle');
+  dot.setAttribute('cx', c[1]); dot.setAttribute('cy', c[2]); dot.setAttribute('r', '8');
+  const label = document.createElementNS(ns, 'text');
+  label.setAttribute('x', tx); label.setAttribute('y', ty);
+  label.setAttribute('text-anchor', anchor);
+  label.textContent = c[0];
+  g.append(hit, dot, label);
+  const go = () => {
+    document.querySelectorAll('.city').forEach(x => x.classList.remove('on'));
+    g.classList.add('on');
+    $('#ci').innerHTML = `<h3>${c[0]}</h3><p>${c[3]}</p>` + photoHTML(c[5], c[6], c[0]);
+  };
+  g.onclick = go;
+  g.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+  };
+  cts.append(g);
+});
+function ph(n) {
+  $('#p1').setAttribute('aria-pressed', n === 1);
+  $('#p2').setAttribute('aria-pressed', n === 2);
+  $('#g1').style.display = n === 1 ? '' : 'none';
+  $('#g2').style.display = n === 2 ? '' : 'none';
+}
+$('#p1').onclick = () => ph(1);
+$('#p2').onclick = () => ph(2);
+
+const hg = $('#hg');
+H.forEach(h => {
+  const face = h[4]
+    ? `<div class="ph${h[7] === 1 ? ' up' : ''}"><img src="${h[4]}" alt="${h[0]}"><p class="cap">${h[5]}</p></div>`
+    : '<div class="st"></div>';
+  const b = mk('button', 'hc' + (h[3] ? '' : ' nw'), face + `<div class="bd"><h3>${h[0]}</h3><span>${h[1]}</span></div>`);
+  b.type = 'button';
+  b.setAttribute('aria-expanded', 'false');
+  b.onclick = () => {
+    document.querySelectorAll('.hc').forEach(x => x.setAttribute('aria-expanded', 'false'));
+    b.setAttribute('aria-expanded', 'true');
+    let pics = h[4] ? photoHTML(h[4], h[6], h[0], h[7] === 1) : '';
+    if (typeof h[7] === 'string') pics += photoHTML(h[7], h[8], h[0]);
+    const gap = !h[4] && h[6] ? `<p class="gap">${h[6]}</p>` : '';
+    $('#hp').innerHTML = pics + `<h3>${h[0]}</h3><p><b>${h[1]}</b></p><p>${h[2]}</p>` + gap;
+    $('#hp').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  hg.append(b);
+});
+T.forEach(t => {
+  const pic = t[2] ? photoHTML(t[2], t[3], t[0]) : '';
+  const gap = !t[2] && t[3] ? `<p class="gap">${t[3]}</p>` : '';
+  $('#gt').append(mk('div', 'cd', pic + `<h3>${t[0]}</h3><p>${t[1]}</p>` + gap));
+});
+Cu.forEach(t => {
+  const pic = t[2] ? photoHTML(t[2], t[3], t[0]) : '';
+  const card = mk('div', 'cd', pic + `<h3></h3><p></p>`);
+  card.querySelector('h3').textContent = t[0];
+  card.querySelector('p').textContent = t[1];
+  if (t[0].indexOf('Парад') === 0) {
+    const a = document.createElement('a');
+    a.href = 'https://archive.org/details/ParadeOnRedSquareOnNovember7th1941';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = ' Открыть кинохронику.';
+    card.querySelector('p').append(a);
+  }
+  if (!t[2] && t[3]) {
+    const g = document.createElement('p');
+    g.className = 'gap';
+    g.textContent = t[3];
+    card.append(g);
+  }
+  $('#gc').append(card);
+});
+
+const KEY = 'moskva-ne-spala-v1';
+const CANDLE = 'moskva-ne-spala-candle';
+let n = Number(localStorage.getItem(CANDLE) || 0);
+$('#cc').textContent = 'Свечей зажжено: ' + n;
+$('#cb').onclick = () => {
+  n += 1;
+  localStorage.setItem(CANDLE, String(n));
+  $('#cc').textContent = 'Свечей зажжено: ' + n;
+};
+
+function loadCases() {
+  try { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
+  catch (e) { return []; }
+}
+function saveCases(list) {
+  localStorage.setItem(KEY, JSON.stringify(list));
+}
+function paintCase(item) {
+  const d = mk('div', 'dl');
+  if (item.img) {
+    const im = document.createElement('img');
+    im.alt = 'Фото из семейного архива';
+    im.src = item.img;
+    d.append(im);
+  }
+  const box = document.createElement('div');
+  const h = document.createElement('h3');
+  const y = document.createElement('p');
+  const p = document.createElement('p');
+  const s = document.createElement('p');
+  h.textContent = item.name;
+  y.textContent = item.years || '';
+  p.textContent = item.place || '';
+  s.textContent = item.story || '';
+  box.append(h, y, p, s);
+  d.append(box);
+  $('#em').style.display = 'none';
+  $('#ar2').prepend(d);
+}
+loadCases().forEach(paintCase);
+
+let img = '';
+$('#ff').onchange = e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) { img = ''; return; }
+  const r = new FileReader();
+  r.onload = () => { img = r.result; };
+  r.readAsDataURL(f);
+};
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#fn').value.trim();
+  if (!name) {
+    $('#fn').focus();
+    $('#fn').placeholder = 'Впишите имя, чтобы создать дело';
+    return;
+  }
+  const item = {
+    name,
+    years: $('#fy').value.trim(),
+    place: $('#fp').value.trim(),
+    story: $('#fs').value.trim(),
+    img
+  };
+  const list = loadCases();
+  list.push(item);
+  saveCases(list);
+  paintCase(item);
+  img = '';
+  $('#form').reset();
+};
+
+const cv = $('#sn');
+const cx = cv.getContext('2d');
+let F = [];
+function rs() {
+  cv.width = cv.offsetWidth;
+  cv.height = cv.offsetHeight;
+  F = Array.from({ length: Math.round(cv.width / 9) }, () => ({
+    x: Math.random() * cv.width,
+    y: Math.random() * cv.height,
+    r: Math.random() * 2.2 + 0.6,
+    s: Math.random() * 1 + 0.5,
+    d: Math.random() * 6
+  }));
+}
+rs();
+addEventListener('resize', rs);
+let tk = 0;
+(function sn() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.fillStyle = '#e4eaeecc';
+  tk += 0.01;
+  F.forEach(f => {
+    f.y += f.s;
+    f.x += Math.sin(tk + f.d) * 0.6 + 0.5;
+    if (f.y > cv.height) { f.y = -5; f.x = Math.random() * cv.width; }
+    if (f.x > cv.width) f.x = 0;
+    cx.beginPath();
+    cx.arc(f.x, f.y, f.r, 0, 7);
+    cx.fill();
+  });
+  requestAnimationFrame(sn);
+})();
+
+let ac;
+let iv;
+$('#snd').onclick = function () {
+  const on = this.getAttribute('aria-pressed') !== 'true';
+  this.setAttribute('aria-pressed', on);
+  this.textContent = on ? 'Сирена: вкл' : 'Сирена: выкл';
+  if (on) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const beep = () => {
+        const o = ac.createOscillator();
+        const g = ac.createGain();
+        o.type = 'sawtooth';
+        const t = ac.currentTime;
+        o.frequency.setValueAtTime(440, t);
+        o.frequency.linearRampToValueAtTime(880, t + 1.2);
+        o.frequency.linearRampToValueAtTime(440, t + 2.4);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.05, t + 0.15);
+        g.gain.setValueAtTime(0.05, t + 2.1);
+        g.gain.linearRampToValueAtTime(0.0001, t + 2.4);
+        o.connect(g).connect(ac.destination);
+        o.start(t);
+        o.stop(t + 2.45);
+      };
+      beep();
+      iv = setInterval(beep, 2800);
+    } catch (err) { /* звук недоступен */ }
+  } else {
+    clearInterval(iv);
+  }
+};
+
+const msg = 'ГОВОРИТ МОСКВА...';
+let mi = 0;
+const ty = setInterval(() => {
+  $('#lt').textContent = msg.slice(0, ++mi);
+  if (mi >= msg.length) clearInterval(ty);
+}, 110);
+let pr = 0;
+const t0 = Date.parse('1941-07-18');
+const t1 = Date.parse('1941-12-05');
+const li = setInterval(() => {
+  pr += Math.random() * 5 + 2;
+  if (pr >= 100) {
+    pr = 100;
+    clearInterval(li);
+    setTimeout(() => $('#ld').classList.add('off'), 500);
+  }
+  $('#lb').style.width = pr + '%';
+  const d = new Date(t0 + (t1 - t0) * pr / 100);
+  $('#ldd').textContent = String(d.getUTCDate()).padStart(2, '0') + '.' + String(d.getUTCMonth() + 1).padStart(2, '0') + '.1941';
+}, 110);
+</script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Москва не спала — тыл столицы, 1941–1942</title>
+  <meta name="description" content="Интерактивный рассказ о повседневной жизни и тыле Москвы осенью и зимой 1941–1942 годов. Конкурс «Страницы народного подвига. Битва за Москву».">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238e2f2b'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='14' font-family='Georgia'%3E41%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650;7..72,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#titul">К содержанию</a>
+
+  <header class="nav">
+    <a class="brand" href="#titul">
+      <span class="mark" aria-hidden="true">41</span>
+      <span class="brand-text">
+        <strong>Москва не спала</strong>
+        <small>Цифровой музей</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы страницы">
+      <a href="#titul" class="is-current">Титул</a>
+      <a href="#sutki">Сутки</a>
+      <a href="#zaly">Места</a>
+      <a href="#hronika">Хроника</a>
+      <a href="#karta">Карта</a>
+      <a href="#arhiv">Архив</a>
+      <a href="#lyudi">Люди</a>
+      <a href="#istochniki">Источники</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="title-screen" id="titul" data-view="titul">
+      <figure class="cover">
+        <img src="images/rubezh.jpg" alt="Зимняя улица: жители разбирают завалы, позади противотанковые ежи.">
+        <figcaption>
+          <p class="kicker">Битва за Москву · тыл столицы · 1941–1942</p>
+          <h1>Москва не спала</h1>
+          <p>Город жил по карточкам, сиренам и ночным сменам, пока фронт стоял в нескольких десятках километров. Выберите зал.</p>
+        </figcaption>
+      </figure>
+      <nav class="rooms" aria-label="Залы музея">
+        <a href="#sutki"><span>01</span><strong>Сутки</strong><small>Утро, тревога, хлеб, цех и ночь. Что город делал по часам.</small></a>
+        <a href="#zaly"><span>02</span><strong>Места</strong><small>Метро, завод, эвакуация, госпиталь и квартира.</small></a>
+        <a href="#hronika"><span>03</span><strong>Хроника</strong><small>От июня 1941-го до апреля 1942-го, по датам тыла.</small></a>
+        <a href="#karta"><span>04</span><strong>Карта</strong><small>Точки обычной жизни на схеме Москвы.</small></a>
+        <a href="#arhiv"><span>05</span><strong>Архив</strong><small>Кино парада, карточки фактов и семейный лист.</small></a>
+        <a href="#lyudi"><span>06</span><strong>Люди</strong><small>Кто держал город: цех, кровля, очередь, госпиталь.</small></a>
+        <a href="#istochniki"><span>07</span><strong>Источники и авторы</strong><small>Сноски и титульный лист работы.</small></a>
+      </nav>
+    </section>
+
+    <section class="hero" id="sutki" data-view="sutki" hidden>
+      <div class="hero-inner">
+        <div>
+          <p class="kicker">Москва · тыл · осень и зима 1941–1942</p>
+          <h1>Не спала</h1>
+          <p class="lede">Пока фронт стоял в нескольких десятках километров, город жил по карточкам, сиренам и ночным сменам. Выберите час. Рядом с цифрой — что в этот час делала Москва.</p>
+          <div class="age-switch day-switch" role="tablist" aria-label="Час суток">
+            <button type="button" role="tab" class="is-active" data-group="day" data-id="utro" aria-selected="true">Утро</button>
+            <button type="button" role="tab" data-group="day" data-id="trevoga" aria-selected="false">Тревога</button>
+            <button type="button" role="tab" data-group="day" data-id="hleb" aria-selected="false">Хлеб</button>
+            <button type="button" role="tab" data-group="day" data-id="ceh" aria-selected="false">Цех</button>
+            <button type="button" role="tab" data-group="day" data-id="noch" aria-selected="false">Ночь</button>
+          </div>
+        </div>
+
+        <div>
+          <article class="age-panel" data-panel="day" data-id="utro">
+            <div class="age-num" aria-hidden="true">5:00</div>
+            <p>С 20 октября 1941 года в городе осадное положение. С полуночи до пяти утра на улицу выходили только с пропуском. В пять Москва открывалась: лестницы, очереди, первый хлеб. На стёклах уже лежали бумажные кресты, чтобы взрывная волна не выбила осколки в комнату. <a href="#byt">Квартира</a></p>
+          </article>
+          <article class="age-panel" data-panel="day" data-id="trevoga" hidden>
+            <div class="age-num" aria-hidden="true">22.7</div>
+            <p>Первый большой налёт прошёл в ночь на 22 июля 1941 года. Дальше тревога стала календарём. Поезда в метро останавливались, людей пускали на платформы и в тоннели. Наверху дежурили крыши: песок, щипцы, бочка с водой. В небе висели аэростаты. <a href="#metro">Метро</a></p>
+          </article>
+          <article class="age-panel" data-panel="day" data-id="hleb" hidden>
+            <div class="age-num" aria-hidden="true">800</div>
+            <p>18 июля 1941 года постановление СНК № 1882 ввело в Москве карточки. На старте рабочему и инженеру полагалось 800 граммов хлеба в день, служащему 600, иждивенцу и ребёнку до 12 лет 400. Бланк карточки стоил 10 копеек. Очередь за этим хлебом стояла всю битву. <a href="#byt">Квартира</a></p>
+          </article>
+          <article class="age-panel" data-panel="day" data-id="ceh" hidden>
+            <div class="age-num" aria-hidden="true">Цех</div>
+            <p>Мужчин забрали на фронт. К станкам встали женщины и подростки. Завод «Компрессор» собирал установки «катюш». ЗИС, уже частично вывезенный на восток, продолжал давать фронту машины. Смена длилась столько, сколько нужно было снаряду. <a href="#zavod">Завод</a></p>
+          </article>
+          <article class="age-panel" data-panel="day" data-id="noch" hidden>
+            <div class="age-num" aria-hidden="true">Ночь</div>
+            <p>Фонари погашены, окна закрыты, фары сужены до щели. Ориентиры города нарочно испортили: Большой театр расписали, кремлёвские звёзды погасили. А под утро 7 ноября 1941 года звёзды зажгли снова, и по Красной площади прошли войска. <a href="#hronika">Хроника парада</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="zaly" data-view="zaly" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Дальше по городу</p>
+          <h2>Пять мест, где держалась Москва</h2>
+          <p class="intro">Страница идёт по местам обычной жизни: метро, завод, эвакуационный перрон, госпиталь, квартира. Дальше хроника, схема города, архив и люди.</p>
+        </div>
+
+        <article class="hall" id="metro">
+          <p class="hall-kicker">Под землёй</p>
+          <h3>Метро</h3>
+          <p class="intro">Подземка в эту зиму была сразу тремя городами. Убежищем. Залом, где 6 ноября отмечали годовщину революции. И штабом, который спрятали на станции «Кировская».</p>
+          <p>Ночью 22 июля 1941 года на Москву легли первые большие зажигалки и фугаски. С этого часа воздушная тревога входила в расписание. Поезда останавливали, напряжение с контактного рельса снимали, людей спускали на платформы и в тоннели. С собой брали одеяло, котелок, детей. Между колоннами спали до отбоя.</p>
+          <p>6 ноября 1941 года торжественное заседание Моссовета провели на «Маяковской». Обычно его держали в Большом театре. В этот вечер театр был слишком заметной целью, а станция глубокая и на тот момент самая просторная. На платформе поставили кресла и трибуну, зал собрал до двух тысяч человек. Речь И. В. Сталина передавали по радио. После неё пели Иван Козловский и Максим Михайлов.<a class="ref" href="#src-parad">1</a></p>
+          <p>Станцию «Кировская», сегодня это «Чистые пруды», закрыли для пассажиров. В подземном зале работали службы Генерального штаба, поезда шли мимо без остановки. 16 октября, в день паники, метро закрыли целиком. Это единственный такой день в его истории: станции готовили к уничтожению на случай сдачи города. Движение потом вернули, и метро снова стало убежищем.<a class="ref" href="#src-parad">1</a></p>
+          <div class="sound">
+            <button type="button" data-siren aria-pressed="false">Включить сирену</button>
+            <p>Учебный звук тревоги, не архивная запись. Один подъём и спад, около семи секунд. Так город узнавал, что пора вниз.</p>
+          </div>
+        </article>
+
+        <article class="hall" id="zavod">
+          <p class="hall-kicker">У станка · техника и вооружение</p>
+          <h3>Завод</h3>
+          <p class="intro">Оружие битвы за Москву делали в том числе внутри города. Когда оборудование увозили на Урал, оставшиеся цеха не гасили свет до конца смены.</p>
+          <aside class="poster">
+            <p>Всё для фронта</p>
+            <p>всё для победы</p>
+            <small>Лозунг тыла 1941 года. Наш наборный плакат, не копия авторского листа.</small>
+          </aside>
+          <ul class="tools">
+            <li><strong>БМ-13</strong><span>Пусковые установки реактивной артиллерии, те самые «катюши». Серийно их собирал завод «Компрессор» на шоссе Энтузиастов. Конструкторское бюро завода вёл Владимир Бармин.<a class="ref" href="#src-barmin">2</a></span></li>
+            <li><strong>ЗИС-6</strong><span>Шасси для «катюши» давал завод имени Сталина, сегодняшний ЗИЛ. Грузовик ЗИС-5 вёз снаряды, хлеб и раненых.</span></li>
+            <li><strong>Аэростат</strong><span>Заградительные аэростаты висели над площадями и крышами. Трос мешал самолёту снизиться над целью. Лебёдку крутили дежурные смены.</span></li>
+            <li><strong>Песок</strong><span>Зажигательную бомбу на чердаке гасили песком и щипцами. Это было вооружение двора, не сводки.</span></li>
+          </ul>
+          <div class="people">
+            <article class="person">
+              <div class="monogram" aria-hidden="true">К</div>
+              <div>
+                <p class="meta">Шоссе Энтузиастов</p>
+                <h3>«Компрессор»</h3>
+                <p>До войны завод делал компрессоры. Летом 1941-го его поставили на «катюши». Установка уезжала на фронт с заводского двора. Имя Бармина стоит на этой работе: позже он станет академиком, а зимой 1941-го он был заводским конструктором.<a class="ref" href="#src-barmin">2</a></p>
+              </div>
+            </article>
+            <article class="person">
+              <div class="monogram" aria-hidden="true">ЗИС</div>
+              <div>
+                <p class="meta">Автозаводская</p>
+                <h3>Завод имени Сталина</h3>
+                <p>В октябре часть оборудования ЗИСа вывезли на восток: в Ульяновск, Миасс и другие города. Цеха, которые остались в Москве, ремонтировали технику и держали выпуск для фронта. Эвакуация здесь была не концом завода, а разрывом одного тела на два.</p>
+              </div>
+            </article>
+          </div>
+        </article>
+
+        <article class="hall" id="evakuaciya">
+          <p class="hall-kicker">16 октября</p>
+          <h3>Эвакуация</h3>
+          <p class="intro">15 октября 1941 года Государственный комитет обороны принял постановление об эвакуации столицы. На восток уходили станки, наркоматы, архивы, театры и люди. Правительство перевели в Куйбышев.</p>
+          <p>16 октября город дрогнул. Этот день историки называют московской паникой. Встал транспорт, закрылись многие магазины, в домах отключили отопление. Госбанк вывозил наличные, и часть рабочих не получила зарплату. Метро закрыли. По городу шло: столицу сдадут. Грабежи в эти часы были. Называть день «обычным трудовым подвигом» нельзя. Он был срывом.<a class="ref" href="#src-parad">1</a></p>
+          <p>Сталин из Москвы не уехал. Диктор Юрий Левитан в месяцы эвакуации читал сводки из Свердловска, но начинал их словами «Говорит Москва»: для страны голос столицы должен был остаться на месте.<a class="ref" href="#src-parad">1</a></p>
+          <p>19 октября вышло постановление ГКО № 813. С 20 октября в Москве и прилегающих районах вводилось осадное положение. Комендантский час длился с полуночи до пяти утра. Оборону города возложили на командующего Московским военным округом Павла Артемьева. После этого ритм вернули: заводы, которые не вывезли, снова встали в смену.<a class="ref" href="#src-parad">1</a></p>
+          <figure class="hall-photo">
+            <img src="images/rubezh.jpg" alt="Зимняя московская улица: жители с лопатами среди противотанковых ежей">
+            <figcaption>Московская улица, зима 1941 года. Противотанковые ежи и люди в обычных пальто. Город к бою готовили жители.</figcaption>
+          </figure>
+          <p>Рвы, щели и ежи на подступах и в самом городе копали москвичи. На проекте «Оборона Москвы» прямо сказано: основную часть работ сделали жители, мужчины от 15 до 55 лет и женщины от 16 до 50.<a class="ref" href="#src-mos">3</a></p>
+        </article>
+
+        <article class="hall" id="gospital">
+          <p class="hall-kicker">Коридор</p>
+          <h3>Госпиталь</h3>
+          <p class="intro">Раненых привозили к вокзалам. Дальше город расступался: школу, институт, гостиницу разворачивали как эвакогоспиталь. Коридор, где в сентябре ещё висел звонок на урок, к ноябрю пах карболкой.</p>
+          <div class="people">
+            <article class="person">
+              <div class="monogram" aria-hidden="true">В</div>
+              <div>
+                <p class="meta">Перрон</p>
+                <h3>Встреча поезда</h3>
+                <p>Санитарный поезд вставал под затемнённым вокзалом. Носилки, учёт, сортировка. Кто мог идти сам, шёл. Город в эти часы был не тылом «за линией», а продолжением медсанбата.</p>
+              </div>
+            </article>
+            <article class="person">
+              <div class="monogram" aria-hidden="true">К</div>
+              <div>
+                <p class="meta">Донорский пункт</p>
+                <h3>Кровь</h3>
+                <p>Москвичи сдавали кровь для переливания раненым. Это тихое дело не попадало в сводку наступления, но без него госпиталь не держал операционную.</p>
+              </div>
+            </article>
+          </div>
+        </article>
+
+        <article class="hall" id="byt">
+          <p class="hall-kicker">Квартира</p>
+          <h3>Быт</h3>
+          <p class="intro">Победа декабря 1941 года готовилась и здесь: в очереди, в тёмной квартире, в школьном классе, который ещё не отдали под койки.</p>
+          <div class="ration">
+            <p class="meta">Учебная карточка · не бланк 1941 года</p>
+            <h3>Хлеб на один день</h3>
+            <ul>
+              <li><span>Рабочие и инженеры</span><strong>800 г</strong></li>
+              <li><span>Служащие</span><strong>600 г</strong></li>
+              <li><span>Иждивенцы</span><strong>400 г</strong></li>
+              <li><span>Дети до 12 лет</span><strong>400 г</strong></li>
+            </ul>
+            <p>Нормы хлеба по постановлению СНК СССР № 1882 от 18 июля 1941 года. Бланк стоил 10 копеек. Сначала по карточкам шли хлеб, сахар и кондитерские изделия.<a class="ref" href="#src-cards">4</a></p>
+          </div>
+          <ul class="tools">
+            <li><strong>Светомаскировка</strong><span>Окна закрыты, уличные фонари погашены, у машин узкая щель света. Город с воздуха должен был стать тёмным пятном.</span></li>
+            <li><strong>Маскировка</strong><span>Большой театр расписали ложными плоскостями. Кремлёвские звёзды погасили и укрыли. К утру 7 ноября их по приказу Сталина распаковали и зажгли снова.<a class="ref" href="#src-parad">1</a></span></li>
+            <li><strong>Тёплые вещи</strong><span>Осенью 1941-го по городу собирали валенки, варежки, полушубки для армии. Зима пришла рано. Морозы в Подмосковье уходили за тридцать.</span></li>
+            <li><strong>Школа</strong><span>1 сентября 1941 года учебный год начался. Потом часть зданий отдали госпиталям, уроки рвала сирена, многих детей увезли с эвакуацией.</span></li>
+          </ul>
+          <blockquote class="quote">
+            <p>На вас смотрит весь мир как на силу, способную уничтожить грабительские полчища немецких захватчиков.</p>
+            <cite>Из речи И. В. Сталина на Красной площади 7 ноября 1941 года. Парад начался в 8 утра, на два часа раньше обычного. Шёл снег. Командовал Павел Артемьев, принимал маршал Семён Будённый. После площади части уходили на фронт.<a class="ref" href="#src-parad">1</a></cite>
+          </blockquote>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="hronika" data-view="hronika" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Хроника</p>
+          <h2>Как город прожил битву</h2>
+          <p class="intro">Даты тыла, не стрелы на карте фронтов. Битву за Москву считают с 30 сентября 1941 года по 20 апреля 1942 года. Город внутри этих рамок жил каждый день.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <time>24 июня 1941</time>
+            <p>В «Известиях» и «Красной звезде» напечатана «Священная война» Василия Лебедева-Кумача и Александра Александрова. На Белорусском вокзале её пели уходящим эшелонам.</p>
+          </li>
+          <li>
+            <time>18 июля 1941</time>
+            <p>Постановление СНК № 1882 вводит в Москве карточки. Очередь за хлебом становится ежедневной работой домохозяйки, подростка, служащего.</p>
+          </li>
+          <li>
+            <time>22 июля 1941</time>
+            <p>Первый массированный налёт. Крыши, метро и посты ПВО входят в быт.</p>
+          </li>
+          <li>
+            <time>15 октября</time>
+            <p>Постановление об эвакуации столицы. Станки и учреждения уходят на восток, правительство переводят в Куйбышев.</p>
+          </li>
+          <li>
+            <time>16 октября</time>
+            <p>Московская паника. Закрытое метро, стоящий транспорт, слухи, что город сдадут. День, который потом пришлось собирать заново.</p>
+          </li>
+          <li>
+            <time>20 октября</time>
+            <p>Осадное положение и комендантский час. Город передают под военный порядок. Артемьев отвечает за оборону Москвы.</p>
+          </li>
+          <li>
+            <time>6 ноября</time>
+            <p>Заседание на «Маяковской». Речь транслируют по радио. В зале поют Козловский и Михайлов.</p>
+          </li>
+          <li>
+            <time>7 ноября</time>
+            <p>Парад на Красной площади с 8:00. Снег закрывает город от налёта. Войска с площади уходят на запад, к фронту. Сводный оркестр ведёт Василий Агапкин.</p>
+          </li>
+          <li>
+            <time>5–6 декабря</time>
+            <p>Начинается контрнаступление. Снаряды, шинели и хлеб для него уже сделаны в городе, который не уснул в октябре.</p>
+          </li>
+          <li>
+            <time>20 апреля 1942</time>
+            <p>Этой датой принято заканчивать битву за Москву. Столицу не взяли. Карточки, госпитали и ночные смены на этом не кончились: впереди были ещё три года войны.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="karta" data-view="karta" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Карта</p>
+          <h2>Москва по точкам тыла</h2>
+          <p class="intro">Схема условная. Она показывает, где стояла обычная жизнь, а не масштаб атласа. Точку можно выбрать на рисунке и списком.</p>
+        </div>
+        <div class="map-layout">
+          <div class="map-stage">
+            <svg class="map-svg" viewBox="0 0 640 560" role="img" aria-label="Условная схема Москвы. Кремль ближе к центру.">
+              <rect width="640" height="560" fill="#121212"></rect>
+              <ellipse cx="320" cy="270" rx="230" ry="190" fill="none" stroke="#f4f0e6" stroke-opacity="0.22"></ellipse>
+              <ellipse cx="320" cy="270" rx="120" ry="96" fill="none" stroke="#f4f0e6" stroke-opacity="0.35"></ellipse>
+              <path d="M20 360 C 140 300 220 400 320 340 C 430 270 520 390 630 320" fill="none" stroke="#8ec8c8" stroke-opacity="0.7" stroke-width="3"></path>
+              <rect x="292" y="248" width="46" height="36" fill="#e10600"></rect>
+              <text x="315" y="308" text-anchor="middle" fill="#f4f0e6" font-family="Oswald, sans-serif" font-size="15">КРЕМЛЬ</text>
+              <text x="70" y="390" fill="#8ec8c8" font-family="Caveat, cursive" font-size="22">Москва-река</text>
+            </svg>
+            <button class="dot is-active label-top" type="button" data-group="place" data-id="kreml" data-label="Парад" aria-label="Красная площадь" style="left:50%;top:47%"></button>
+            <button class="dot" type="button" data-group="place" data-id="mayak" data-label="Маяковская" aria-label="Маяковская" style="left:38%;top:30%"></button>
+            <button class="dot" type="button" data-group="place" data-id="kirov" data-label="Кировская" aria-label="Кировская" style="left:64%;top:40%"></button>
+            <button class="dot label-left" type="button" data-group="place" data-id="bel" data-label="Белорусский" aria-label="Белорусский вокзал" style="left:20%;top:27%"></button>
+            <button class="dot" type="button" data-group="place" data-id="bolshoi" data-label="Большой" aria-label="Большой театр" style="left:56%;top:38%"></button>
+            <button class="dot" type="button" data-group="place" data-id="kompressor" data-label="Компрессор" aria-label="Завод Компрессор" style="left:84%;top:50%"></button>
+            <button class="dot label-top" type="button" data-group="place" data-id="zis" data-label="ЗИС" aria-label="Завод ЗИС" style="left:60%;top:78%"></button>
+            <button class="dot label-left" type="button" data-group="place" data-id="ulicy" data-label="Улицы" aria-label="Улицы и рубежи" style="left:28%;top:58%"></button>
+          </div>
+          <div class="map-side">
+            <div class="pin-list" role="tablist" aria-label="Места">
+              <button type="button" role="tab" class="is-active" data-group="place" data-id="kreml" aria-selected="true">Красная площадь</button>
+              <button type="button" role="tab" data-group="place" data-id="mayak" aria-selected="false">Маяковская</button>
+              <button type="button" role="tab" data-group="place" data-id="kirov" aria-selected="false">Кировская</button>
+              <button type="button" role="tab" data-group="place" data-id="bel" aria-selected="false">Белорусский</button>
+              <button type="button" role="tab" data-group="place" data-id="bolshoi" aria-selected="false">Большой театр</button>
+              <button type="button" role="tab" data-group="place" data-id="kompressor" aria-selected="false">Компрессор</button>
+              <button type="button" role="tab" data-group="place" data-id="zis" aria-selected="false">ЗИС</button>
+              <button type="button" role="tab" data-group="place" data-id="ulicy" aria-selected="false">Улицы</button>
+            </div>
+            <div class="map-story">
+              <article data-panel="place" data-id="kreml">
+                <p class="meta">7 ноября 1941 · 8:00</p>
+                <h3>Красная площадь</h3>
+                <p>Парад в снег, когда фронт в десятках километров. Звёзды на башнях к этому утру снова горели. Части после прохода уходили на фронт.</p>
+              </article>
+              <article data-panel="place" data-id="mayak" hidden>
+                <p class="meta">6 ноября 1941</p>
+                <h3>Маяковская</h3>
+                <p>Подземный зал вместо Большого театра. До двух тысяч человек, радио, потом концерт. На потолке мозаики Александра Дейнеки.</p>
+              </article>
+              <article data-panel="place" data-id="kirov" hidden>
+                <p class="meta">Ныне «Чистые пруды»</p>
+                <h3>Кировская</h3>
+                <p>Станцию закрыли для пассажиров и отдали службам Генерального штаба. Поезда проходили не останавливаясь.</p>
+              </article>
+              <article data-panel="place" data-id="bel" hidden>
+                <p class="meta">Вокзал</p>
+                <h3>Белорусский</h3>
+                <p>В июне отсюда уходили первые эшелоны, и здесь звучала «Священная война». В октябре через вокзалы город и вывозили, и провожал войска.</p>
+              </article>
+              <article data-panel="place" data-id="bolshoi" hidden>
+                <p class="meta">Маскировка</p>
+                <h3>Большой театр</h3>
+                <p>Здание расписали, чтобы с воздуха оно не читалось как театр. Заседание 6 ноября из-за этого ушло под землю.</p>
+              </article>
+              <article data-panel="place" data-id="kompressor" hidden>
+                <p class="meta">Шоссе Энтузиастов</p>
+                <h3>Компрессор</h3>
+                <p>Серийные установки БМ-13. «Катюша» для фронта под Москвой начиналась на этом дворе.</p>
+              </article>
+              <article data-panel="place" data-id="zis" hidden>
+                <p class="meta">Автозаводская</p>
+                <h3>ЗИС</h3>
+                <p>Часть завода уехала в Ульяновск и Миасс. Оставшаяся часть продолжала работать на оборону Москвы.</p>
+              </article>
+              <article data-panel="place" data-id="ulicy" hidden>
+                <p class="meta">Дворы и рубежи</p>
+                <h3>Улицы</h3>
+                <p>Ежи, щели, бумажные кресты, очереди. Здесь битва выглядела как лопата и талон, не как стрела на штабной карте.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <p class="map-note">Кольца на схеме — знак города, не точное Садовое и Бульварное. Река проведена условно.</p>
+      </div>
+    </section>
+
+    <section class="section" id="arhiv" data-view="arhiv" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Архив</p>
+          <h2>Документы, звук, кино</h2>
+          <p class="intro">Короткие карточки для проверки фактов. Полный рассказ лежит выше, по местам города. Семейный лист внизу нужно заполнить своими документами: положение конкурса просит историю родственника или близкого друга семьи.</p>
+        </div>
+
+        <div class="video-frame">
+          <iframe src="https://archive.org/embed/ParadeOnRedSquareOnNovember7th1941" title="Кинохроника парада на Красной площади 7 ноября 1941 года" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+        <p class="map-note">Парад 7 ноября 1941 года, кинохроника. Ролик открыт с Архива интернета, для просмотра нужен интернет. <a href="https://archive.org/details/ParadeOnRedSquareOnNovember7th1941" target="_blank" rel="noopener">Открыть отдельно</a>.</p>
+
+        <div class="cards">
+          <article class="card">
+            <p class="meta">Ф. 01 · 15 октября</p>
+            <h3>Эвакуация столицы</h3>
+            <p>Постановление ГКО об эвакуации Москвы. Станки, учреждения и люди уходят на восток. Правительство переводят в Куйбышев. Сталин остаётся.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Ф. 02 · 19 октября</p>
+            <h3>ГКО № 813</h3>
+            <p>Осадное положение с 20 октября. Комендантский час с полуночи до пяти утра. Ответственный за оборону города — Павел Артемьев.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Ф. 03 · июль</p>
+            <h3>Карточки</h3>
+            <p>Хлеб: 800, 600 и 400 граммов. Это старт системы, не ведомость на всю зиму. Карточка в разделе «Квартира» учебная, её нельзя выдавать за бланк 1941 года.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Ф. 04 · 6–7 ноября</p>
+            <h3>Маяковская и парад</h3>
+            <p>6 ноября — заседание под землёй. 7 ноября — парад в 8:00, снег, больше часа хода. Техника и части после площади уходят на фронт.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Ф. 05 · завод</p>
+            <h3>«Катюша»</h3>
+            <p>БМ-13 собирает «Компрессор». Шасси — ЗИС-6. Конструктор установок на заводе — Владимир Павлович Бармин.</p>
+          </article>
+          <article class="card">
+            <p class="meta">Ф. 06 · голос</p>
+            <h3>Левитан</h3>
+            <p>«Говорит Москва. От Советского информбюро». В месяцы эвакуации диктор читал это из Свердловска. Для слушателя город всё равно оставался Москвой.</p>
+          </article>
+        </div>
+
+        <div class="section-head" id="semya" style="margin-top:2.4rem">
+          <p class="index-no">Семейный лист</p>
+          <h2>Кто из ваших был рядом</h2>
+          <p class="intro">Впишите человека из семьи или близкого друга семьи: участника битвы, ополченца, работника тыла, врача, железнодорожника. Ищите военный билет, письмо, награду на сайте «Память народа», фото из домашнего альбома. Чужую биографию сюда не подставляйте.</p>
+        </div>
+        <dl class="sheet">
+          <div>
+            <dt>Фамилия, имя, отчество</dt>
+            <dd class="fill">Вписать по документам семьи</dd>
+          </div>
+          <div>
+            <dt>Годы жизни</dt>
+            <dd class="fill">Вписать</dd>
+          </div>
+          <div>
+            <dt>Кем доводится авторам</dt>
+            <dd class="fill">Прадед, родственник, друг семьи</dd>
+          </div>
+          <div>
+            <dt>Где был в 1941–1942</dt>
+            <dd class="fill">Часть, завод, госпиталь, ополчение, станция</dd>
+          </div>
+          <div>
+            <dt>Какой документ это подтверждает</dt>
+            <dd class="fill">Архивная справка, награда, письмо, фото с подписью</dd>
+          </div>
+          <div>
+            <dt>Один живой факт</dt>
+            <dd class="fill">Не общий подвиг, а случай: смена, письмо, ранение, эвакуация</dd>
+          </div>
+        </dl>
+
+      </div>
+    </section>
+
+    <section class="section" id="lyudi" data-view="lyudi" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Люди тыла</p>
+          <h2>Кто держал город</h2>
+          <p class="intro">Здесь нет списка полководцев битвы. Здесь те, без кого Москва как город не дожила бы до декабрьского удара.</p>
+        </div>
+        <ul class="name-list">
+          <li><a href="#zavod">Работницы и подростки цехов</a><span>Смены на месте ушедших на фронт мужчин</span></li>
+          <li><a href="#zavod">Владимир Бармин</a><span>Конструктор установок БМ-13 на «Компрессоре»</span></li>
+          <li><a href="#metro">Метрополитеновцы</a><span>Остановка поездов, убежище, штаб на «Кировской»</span></li>
+          <li><a href="#gospital">Врачи, сёстры, доноры</a><span>Эвакогоспитали и сдача крови</span></li>
+          <li><a href="#evakuaciya">Павел Артемьев</a><span>Оборона Москвы при осадном положении, командовал парадом 7 ноября</span></li>
+          <li><a href="#arhiv">Юрий Левитан</a><span>Голос сводок «Говорит Москва», в эвакуации читал из Свердловска</span></li>
+          <li><a href="#hronika">Василий Агапкин</a><span>Сводный оркестр парада, автор «Прощания славянки»</span></li>
+          <li><a href="#byt">Очередь за хлебом</a><span>Безымянная ежедневная работа города</span></li>
+          <li><a href="#semya">Ваш родственник</a><span>Строка появится, когда заполните семейный лист</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section credits" id="istochniki" data-view="istochniki" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="index-no">Сноски</p>
+          <h2>Откуда сведения</h2>
+        </div>
+        <ol class="sources">
+          <li id="src-parad">Парад на Красной площади 7 ноября 1941 года. Сводка по опубликованным документам и воспоминаниям: эвакуация 15 октября, события 16 октября, заседание на «Маяковской» 6 ноября, начало парада в 8:00, командование П. А. Артемьева, приём парада С. М. Будённым, звёзды Кремля, работа Ю. Б. Левитана из Свердловска. <a href="https://ru.wikipedia.org/wiki/Парад_на_Красной_площади_7_ноября_1941_года" target="_blank" rel="noopener">Википедия</a>, со ссылками на постановления и мемуары.</li>
+          <li id="src-barmin">Бармин, Владимир Павлович. В 1941 году главный конструктор бюро завода «Компрессор», серийные пусковые установки БМ-13. <a href="https://ru.wikipedia.org/wiki/Бармин,_Владимир_Павлович" target="_blank" rel="noopener">Википедия</a>.</li>
+          <li id="src-mos">Оборона Москвы. Кто строил рубежи: жители города, мужчины 15–55 лет и женщины 16–50 лет. <a href="https://www.mos.ru/city/projects/may-defense/" target="_blank" rel="noopener">mos.ru</a>.</li>
+          <li id="src-cards">Карточная система. Постановление СНК СССР № 1882 от 18 июля 1941 года ввело карточки в Москве, Ленинграде и части пригородов. Бланк стоил 10 копеек. <a href="https://ru.wikipedia.org/wiki/Карточная_система" target="_blank" rel="noopener">Википедия</a>. Суточные нормы хлеба 800, 600 и 400 граммов — нормы этого постановления для рабочих, служащих, иждивенцев и детей до 12 лет. Учебная карточка на сайте не является бланком.</li>
+          <li id="src-film">Кинохроника парада в разделе архива. Файл общественного достояния: <a href="https://archive.org/details/ParadeOnRedSquareOnNovember7th1941" target="_blank" rel="noopener">Internet Archive</a>. Звук сирены на сайте синтезирован и подписан как реконструкция.</li>
+        </ol>
+        <div class="section-head" id="avtory">
+          <p class="index-no">Титул работы</p>
+          <h2>Авторы</h2>
+          <p class="intro">Перед письмом на AVParfenova@fa.ru впишите имена. Срок сдачи — 5 декабря 2026 года. В письме нужны ФИО, группа и руководитель.</p>
+        </div>
+        <dl class="sheet">
+          <div>
+            <dt>Автор</dt>
+            <dd class="fill">Фамилия Имя Отчество</dd>
+          </div>
+          <div>
+            <dt>Соавтор</dt>
+            <dd class="fill">Если работа одна, удалите эту строку</dd>
+          </div>
+          <div>
+            <dt>Группа</dt>
+            <dd class="fill">Номер группы</dd>
+          </div>
+          <div>
+            <dt>Руководитель</dt>
+            <dd class="fill">ФИО преподавателя</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Конкурс «Страницы народного подвига. Битва за Москву». Тема: жизнь Москвы в 1941–1942 годах. Заводы, эвакуация, метро, госпитали, быт.</p>
+      <p>Колледж информатики и программирования Финансового университета. Работу отправляют Парфеновой А. В. до 5 декабря 2026 года.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <style>[hidden] { display: block !important; }</style>
+  </noscript>
+  <script src="js/museum.js"></script>
+</body>
+</html>
